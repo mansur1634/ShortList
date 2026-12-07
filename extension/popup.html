@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ShortList Autofill</title>
+<style>
+  body { width: 300px; font: 13px/1.4 -apple-system, Segoe UI, Arial, sans-serif; margin: 0; padding: 14px; color: #1a1a1a; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  #status { padding: 10px; border-radius: 8px; background: #f6f8fa; margin-bottom: 10px; }
+  #status.match { background: #dafbe1; }
+  #status.no-match { background: #f6f8fa; color: #57606a; }
+  #status.not-approved { background: #fff8c5; }
+  button { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #d0d0d0; background: #fff; cursor: pointer; margin-top: 6px; }
+  button.primary { background: #1a7f37; color: #fff; border-color: #1a7f37; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #note { margin-top: 10px; font-size: 11.5px; color: #57606a; font-style: italic; }
+  #markAppliedSection { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e1e4e8; }
+  #markAppliedHint { font-size: 11.5px; color: #57606a; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+  <h1>ShortList Autofill</h1>
+  <div id="status">Checking this page…</div>
+  <button id="prepareBtn" hidden>Prepare application files</button>
+  <button id="fillBtn" class="primary" hidden>Fill this page</button>
+  <div id="note">Never clicks Submit. Review everything it fills before you submit the form yourself.</div>
+  <div id="markAppliedSection" hidden>
+    <div id="markAppliedHint">Already clicked Submit on this page?</div>
+    <button id="markAppliedBtn">Mark as applied</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

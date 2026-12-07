@@ -1,0 +1,963 @@
+{% raw %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile & Resume</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F6F8; --pane: #FFFFFF; --pane-2: #F8F9FB; --hover: #F1F3F6;
+    --border: #E4E6EB; --border-2: #D0D4DB;
+    --text: #111418; --text-2: #5C6470; --text-3: #8A93A0;
+    --accent: #2F5BEA; --accent-2: #2448C4; --accent-soft: #EAF0FF; --on-accent: #FFFFFF;
+    --green: #1F9D55; --green-soft: #E6F6EC; --red: #D93B3B; --red-soft: #FCECEC; --amber: #B7791F; --amber-soft: #FEF3DD;
+    --shadow-1: 0 1px 2px rgba(17,20,24,0.05); --shadow-2: 0 4px 16px rgba(17,20,24,0.10), 0 1px 3px rgba(17,20,24,0.06); --shadow-3: 0 16px 48px rgba(17,20,24,0.18);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1114; --pane: #16191E; --pane-2: #1B1F25; --hover: #1F242B; --border: #262B33; --border-2: #353C47;
+      --text: #E7EAEE; --text-2: #9AA3B0; --text-3: #6B7482; --accent: #6C8CFF; --accent-2: #86A0FF; --accent-soft: #1F2A4D; --on-accent: #0B1020;
+      --green: #4CCB7F; --green-soft: #16301F; --red: #F27070; --red-soft: #3A1D1D; --amber: #E1A84A; --amber-soft: #3A2E14;
+      --shadow-1: 0 1px 2px rgba(0,0,0,0.4); --shadow-2: 0 4px 16px rgba(0,0,0,0.5); --shadow-3: 0 16px 48px rgba(0,0,0,0.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1114; --pane: #16191E; --pane-2: #1B1F25; --hover: #1F242B; --border: #262B33; --border-2: #353C47;
+    --text: #E7EAEE; --text-2: #9AA3B0; --text-3: #6B7482; --accent: #6C8CFF; --accent-2: #86A0FF; --accent-soft: #1F2A4D; --on-accent: #0B1020;
+    --green: #4CCB7F; --green-soft: #16301F; --red: #F27070; --red-soft: #3A1D1D; --amber: #E1A84A; --amber-soft: #3A2E14;
+    --shadow-1: 0 1px 2px rgba(0,0,0,0.4); --shadow-2: 0 4px 16px rgba(0,0,0,0.5); --shadow-3: 0 16px 48px rgba(0,0,0,0.7);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  svg.i { width: 18px; height: 18px; flex: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* ---------- layout ---------- */
+  .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+  .nav { background: var(--pane); border-right: 1px solid var(--border); padding: 18px 12px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+  .brand { padding: 4px 8px 18px; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .brand-name { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 11.5px; color: var(--text-3); }
+  .nav-h { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 8px; margin: 14px 0 6px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 8px; border-radius: 7px; text-align: left; color: var(--text-2); font-weight: 500; line-height: 1.25; }
+  .nav-item svg.i { width: 17px; height: 17px; color: var(--text-3); }
+  .nav-item:hover { background: var(--hover); color: var(--text); text-decoration: none; }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+  .nav-item.active svg.i { color: var(--accent); }
+  .nav-item .lbl { flex: 1; }
+  .nav-item .step { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 600; background: var(--hover); color: var(--text-3); flex: none; }
+  .nav-item.active .step { background: var(--accent); color: var(--on-accent); }
+  .nav-foot { margin-top: auto; padding: 12px 8px 0; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+  .prof-box { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-2, #e4e4e7); color: var(--text-2, inherit); }
+  .prof-box b { color: var(--text, inherit); }
+  .prof-sw { display: block; margin-top: 4px; }
+  .prof-sw button { background: none; border: 0; padding: 0; margin-right: 10px; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .prof-sw button:disabled { color: var(--text-3); cursor: default; }
+  .suggest-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+  .suggest-row .hint { margin: 0; flex: 1; min-width: 220px; }
+  .why { margin: 0 0 14px; padding: 10px 14px 10px 30px; background: var(--hover); border-radius: 8px; font-size: 12.5px; color: var(--text-2, inherit); line-height: 1.55; }
+  .why .roles { list-style: none; margin: 0 0 6px -16px; font-weight: 600; }
+  .why .role { display: inline-flex; align-items: center; gap: 4px; margin: 2px 12px 2px 0; font-weight: 400; white-space: nowrap; cursor: pointer; }
+  .why .role input { accent-color: var(--accent); margin: 0; }
+
+  .main { min-width: 0; }
+  .topbar { position: sticky; top: 0; z-index: 5; background: var(--pane); border-bottom: 1px solid var(--border); padding: 16px 32px 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .topbar h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .topbar .sub { font-size: 13px; color: var(--text-3); margin-top: 3px; }
+  .content { padding: 24px 32px 120px; max-width: 880px; }
+
+  /* ---------- cards & fields ---------- */
+  .card { background: var(--pane); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow-1); margin-bottom: 18px; scroll-margin-top: 84px; }
+  .card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .card-h h2 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .card-h .n { font-size: 12px; color: var(--text-3); }
+  .hint { font-size: 13px; color: var(--text-2); margin: 0 0 14px; line-height: 1.5; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .intern-box { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .intern-box input { margin-top: 3px; }
+  .intern-box .sub { display: block; font-size: 12px; color: var(--text-3, #6b7280); margin-top: 2px; }
+  label.l { font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select {
+    width: 100%; font: inherit; font-size: 14px; color: var(--text); background: var(--pane-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; min-height: 38px;
+  }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); background: var(--pane); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input::placeholder, textarea::placeholder { color: var(--text-3); }
+  select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A93A0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; padding-right: 34px; }
+
+  .items { display: flex; flex-direction: column; gap: 10px; }
+  .item { position: relative; background: var(--pane-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 44px 12px 14px; }
+  .item input, .item textarea { background: var(--pane); }
+  .item .remove { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; color: var(--text-3); }
+  .item .remove:hover { background: var(--red-soft); color: var(--red); }
+  .item .remove svg { width: 14px; height: 14px; }
+  .item .grid { margin-top: 0; }
+  .item .field + .field { margin-top: 10px; }
+  .item textarea.short { min-height: 44px; }
+  .add { margin-top: 12px; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px dashed var(--border-2); color: var(--accent); font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .add:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .add svg { width: 14px; height: 14px; }
+
+  .drop { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1.5px dashed var(--border-2); border-radius: 10px; padding: 22px; text-align: center; background: var(--pane-2); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop svg { width: 26px; height: 26px; color: var(--text-3); margin-bottom: 6px; }
+  .drop b { display: block; font-weight: 600; }
+  .drop span { font-size: 12.5px; color: var(--text-3); }
+  .drop input { display: none; }
+  .extracted { margin-top: 12px; background: var(--pane-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 13px; white-space: pre-wrap; max-height: 280px; overflow: auto; color: var(--text-2); line-height: 1.5; }
+  .extracted-h { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 6px; font-size: 12.5px; color: var(--text-2); }
+
+  .note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 10px; background: var(--amber-soft); color: var(--amber); font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+  .note svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+
+  .modes { display: flex; flex-direction: column; gap: 8px; }
+  .mode { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--pane-2); cursor: pointer; }
+  .mode:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .mode input { margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+  .mode b { display: block; font-size: 13.5px; font-weight: 600; }
+  .mode .sub { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 2px; height: 28px; padding: 0 4px 0 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 500; }
+  .chip button { width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; color: inherit; font-size: 15px; line-height: 1; }
+  .chip button:hover { background: var(--pane); }
+  .inline-row { display: flex; gap: 8px; }
+  .inline-row input { flex: 1; min-width: 0; }
+  .loc-result { font-size: 12.5px; color: var(--text-2); min-height: 18px; }
+  .loc-result.ok { color: var(--green); }
+  .loc-result.err { color: var(--red); }
+  .nearby { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .nearby li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--pane-2); color: var(--text-2); }
+  .nearby li.in { border-color: var(--green); color: var(--green); }
+
+  /* ---------- save bar ---------- */
+  .savebar { position: fixed; left: 232px; right: 0; bottom: 0; z-index: 10; background: var(--pane); border-top: 1px solid var(--border); padding: 12px 32px calc(12px + var(--safe-b)); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .savebar .msg { font-size: 13px; color: var(--text-3); }
+  .savebar .msg.ok { color: var(--green); }
+  .savebar .msg.err { color: var(--red); }
+  .btn { height: 38px; padding: 0 16px; border-radius: 8px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; white-space: nowrap; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-2); }
+  .btn-primary:disabled { opacity: 0.55; cursor: default; }
+  .btn-ghost { background: var(--pane); color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { background: var(--hover); text-decoration: none; }
+
+  .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500; box-shadow: var(--shadow-3); max-width: min(92vw, 560px); }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 900px) {
+    .app { display: block; }
+    .nav { display: none; }
+    .topbar { padding: 14px 16px 12px; }
+    .topbar h1 { font-size: 19px; }
+    .content { padding: 16px 14px 140px; }
+    .card { padding: 16px; }
+    .grid, .grid.three, .grid.four { grid-template-columns: 1fr; }
+    .savebar { left: 0; padding: 10px 14px calc(10px + var(--safe-b)); flex-direction: column; align-items: stretch; }
+    .savebar .btn { justify-content: center; height: 46px; font-size: 15px; }
+    .savebar .msg { text-align: center; }
+    .toast { bottom: 120px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5M12 8v.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">JA</div>
+      <div><div class="brand-name">Job Apply Review</div><div class="brand-sub">Profile &amp; resume</div></div>
+    </div>
+    <a class="nav-item" href="/"><svg class="i"><use href="#i-back"/></svg><span class="lbl">Back to dashboard</span></a>
+    <div class="nav-h">Sections</div>
+    <div id="sectionNav">
+      <a class="nav-item" href="#s-upload"><span class="step">1</span><span class="lbl">Upload resume</span></a>
+      <a class="nav-item" href="#s-contact"><span class="step">2</span><span class="lbl">Contact</span></a>
+      <a class="nav-item" href="#s-summary"><span class="step">3</span><span class="lbl">Summary</span></a>
+      <a class="nav-item" href="#s-achievements"><span class="step">4</span><span class="lbl">Achievements</span></a>
+      <a class="nav-item" href="#s-skills"><span class="step">5</span><span class="lbl">Skills</span></a>
+      <a class="nav-item" href="#s-experience"><span class="step">6</span><span class="lbl">Experience</span></a>
+      <a class="nav-item" href="#s-education"><span class="step">7</span><span class="lbl">Education</span></a>
+      <a class="nav-item" href="#s-profile"><span class="step">8</span><span class="lbl">Applicant profile</span></a>
+      <a class="nav-item" href="#s-search"><span class="step">9</span><span class="lbl">Search preferences</span></a>
+    </div>
+    <div class="nav-foot">
+      <div id="profBox" class="prof-box" hidden></div>
+      Everything here is saved locally as JSON in the ShortList folder. Nothing is sent anywhere.
+    </div>
+  </nav>
+  <script>
+  // Switch profiles from here too: a profile without a resume always opens on this page, so
+  // this is the way back to another profile until that resume is filled in.
+  (async () => {
+    const box = document.getElementById("profBox");
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let info;
+    try { info = await (await fetch("/api/profile", { cache: "no-store" })).json(); } catch (e) { return; }
+    if (!info.profiles || typeof info.profiles[0] !== "object") return;  // a server from before profiles
+    const others = info.profiles.filter(p => !p.active);
+    box.innerHTML = `Profile: <b>${esc(info.name)}</b>` + (others.length
+      ? `<span class="prof-sw">Switch to ${others.map(p => `<button type="button" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("")}</span>`
+      : "");
+    box.hidden = false;
+    const note = msg => { const s = document.createElement("span"); s.className = "prof-sw"; s.textContent = msg; box.appendChild(s); };
+    box.addEventListener("click", async e => {
+      const b = e.target.closest("[data-p]");
+      if (!b) return;
+      const name = b.dataset.p;
+      box.querySelectorAll("button").forEach(x => { x.disabled = true; });
+      b.textContent = "switching…";
+      try {
+        const res = await fetch("/api/profile/switch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Could not switch profiles.");
+        if (!data.restarting) { b.textContent = name; note(data.message || ""); return; }
+      } catch (err) {
+        b.textContent = name;
+        box.querySelectorAll("button").forEach(x => { x.disabled = false; });
+        note(err.message);
+        return;
+      }
+      const started = Date.now();
+      await new Promise(r => setTimeout(r, 800));
+      while (Date.now() - started < 30000) {
+        try {
+          const p = await (await fetch("/api/profile", { cache: "no-store" })).json();
+          if (p.name === name) { location.href = "/"; return; }
+        } catch (err) { /* restarting */ }
+        await new Promise(r => setTimeout(r, 500));
+      }
+      note("The dashboard didn't come back - close its window and run Start Review Dashboard.bat.");
+    });
+  })();
+  </script>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Profile &amp; resume</h1>
+        <div class="sub">What Claude uses to build your tailored resume and fill application forms.</div>
+      </div>
+      <a class="btn btn-ghost" href="/" id="topBack"><svg class="i" style="width:15px;height:15px"><use href="#i-back"/></svg>Dashboard</a>
+    </header>
+
+    <div class="content">
+      <div class="note"><svg><use href="#i-info"/></svg><span>Uploading a resume fills the empty fields below for you to check. Only what you confirm and save here goes on your resume.</span></div>
+
+      <section class="card" id="s-upload">
+        <div class="card-h"><h2>Upload your resume</h2><span class="n">optional</span></div>
+        <p class="hint">PDF or Word. Empty fields below are filled from it - contact, summary, achievements, skills, jobs and education - and nothing you've already typed is replaced. Check each section before saving; the full text also appears here to copy from.</p>
+        <label class="drop" id="drop">
+          <svg><use href="#i-upload"/></svg>
+          <b>Choose a file or drop it here</b>
+          <span>.pdf or .docx</span>
+          <input type="file" id="resumeFile" accept=".pdf,.docx">
+        </label>
+        <div id="extractedWrap" hidden>
+          <div class="extracted-h"><span id="extractedName">Extracted text</span><button class="add" style="margin:0;height:28px" onclick="copyExtracted()"><svg><use href="#i-copy"/></svg>Copy all</button></div>
+          <div id="extractedBox" class="extracted"></div>
+        </div>
+        <div class="card-h" style="margin-top:20px"><h2 style="font-size:14px">Cover letter template</h2><span class="n" id="clStatus">none uploaded</span></div>
+        <p class="hint">A Word file (.docx). Put <b>{{title}}</b> and <b>{{company}}</b> where the job title and company name should go, for example "the {{title}} position at {{company}}". Claude fills them in per job and never changes anything else.</p>
+        <label class="drop" id="clDrop">
+          <svg><use href="#i-upload"/></svg>
+          <b>Choose a cover letter or drop it here</b>
+          <span>.docx only</span>
+          <input type="file" id="coverLetterFile" accept=".docx">
+        </label>
+      </section>
+
+      <section class="card" id="s-contact">
+        <div class="card-h"><h2>Contact</h2><span class="n">shown at the top of the resume</span></div>
+        <div class="grid">
+          <div class="field full"><label class="l" for="c_name">Full name</label><input type="text" id="c_name" autocomplete="name"></div>
+          <div class="field"><label class="l" for="c_location">Location (city, state)</label><input type="text" id="c_location"></div>
+          <div class="field"><label class="l" for="c_phone">Phone</label><input type="tel" id="c_phone" autocomplete="tel"></div>
+          <div class="field"><label class="l" for="c_email">Email</label><input type="email" id="c_email" autocomplete="email"></div>
+          <div class="field"><label class="l" for="c_linkedin">LinkedIn URL</label><input type="text" id="c_linkedin" placeholder="linkedin.com/in/you"></div>
+        </div>
+      </section>
+
+      <section class="card" id="s-summary">
+        <div class="card-h"><h2>Professional summary</h2></div>
+        <p class="hint">A few sentences about your experience and focus.</p>
+        <textarea id="summary" placeholder="Senior frontend engineer with 6+ years building…"></textarea>
+      </section>
+
+      <section class="card" id="s-achievements">
+        <div class="card-h"><h2>Core achievements</h2></div>
+        <p class="hint">One per line, ideally with a measurable result.</p>
+        <div class="items" id="achievementsList"></div>
+        <button type="button" class="add" onclick="addAchievement()"><svg><use href="#i-plus"/></svg>Add achievement</button>
+      </section>
+
+      <section class="card" id="s-skills">
+        <div class="card-h"><h2>Skills</h2></div>
+        <p class="hint">Group skills into categories such as "Languages &amp; Frameworks" or "Cloud &amp; DevOps".</p>
+        <div class="items" id="skillsList"></div>
+        <button type="button" class="add" onclick="addSkillCategory()"><svg><use href="#i-plus"/></svg>Add skill category</button>
+      </section>
+
+      <section class="card" id="s-experience">
+        <div class="card-h"><h2>Experience</h2></div>
+        <div class="items" id="experienceList"></div>
+        <button type="button" class="add" onclick="addExperience()"><svg><use href="#i-plus"/></svg>Add job</button>
+      </section>
+
+      <section class="card" id="s-education">
+        <div class="card-h"><h2>Education</h2></div>
+        <div class="items" id="educationList"></div>
+        <button type="button" class="add" onclick="addEducation()"><svg><use href="#i-plus"/></svg>Add school</button>
+      </section>
+
+      <section class="card" id="s-profile">
+        <div class="card-h"><h2>Applicant profile</h2><span class="n">used on application forms</span></div>
+        <p class="hint">Anything left blank is flagged for you to answer by hand when a form needs it. Demographic questions are never filled in for you.</p>
+        <div class="grid">
+          <div class="field"><label class="l" for="p_first_name">First name (as forms should see it)</label><input type="text" id="p_first_name" autocomplete="given-name"></div>
+          <div class="field"><label class="l" for="p_last_name">Last name</label><input type="text" id="p_last_name" autocomplete="family-name"></div>
+        </div>
+        <div class="grid four" style="margin-top:12px">
+          <div class="field"><label class="l" for="p_city">City</label><input type="text" id="p_city"></div>
+          <div class="field"><label class="l" for="p_state" id="p_state_l">State</label><input type="text" id="p_state"></div>
+          <div class="field"><label class="l" for="p_zip">ZIP / postcode</label><input type="text" id="p_zip" autocomplete="postal-code"></div>
+          <div class="field"><label class="l" for="p_country">Country</label><input type="text" id="p_country" value="United States"></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="field"><label class="l" for="p_github">GitHub URL</label><input type="text" id="p_github"></div>
+          <div class="field"><label class="l" for="p_portfolio">Website or portfolio URL</label><input type="text" id="p_portfolio"></div>
+          <div class="field"><label class="l" for="p_notice">Notice period</label><input type="text" id="p_notice" placeholder="e.g. 2 weeks"></div>
+          <div class="field"><label class="l" for="p_salary">Desired salary</label><input type="text" id="p_salary" placeholder="e.g. $150,000/yr"></div>
+          <div class="field"><label class="l" for="p_authorized" id="p_authorized_l">Authorized to work in this country?</label>
+            <select id="p_authorized"><option value="">Select…</option><option value="true">Yes</option><option value="false">No</option></select></div>
+          <div class="field"><label class="l" for="p_sponsorship" id="p_sponsorship_l">Need sponsorship now or in future?</label>
+            <select id="p_sponsorship"><option value="">Select…</option><option value="false">No</option><option value="true">Yes</option></select></div>
+          <div class="field"><label class="l" for="p_remote">Remote preference</label>
+            <select id="p_remote"><option value="">Select…</option><option value="remote only">Remote only</option><option value="remote or hybrid">Remote or hybrid</option><option value="hybrid">Hybrid</option><option value="onsite">On-site</option><option value="any">Any</option></select></div>
+          <div class="field"><label class="l" for="p_relocate">Willing to relocate?</label>
+            <select id="p_relocate"><option value="">Select…</option><option value="false">No</option><option value="true">Yes</option></select></div>
+        </div>
+      </section>
+      <section class="card" id="s-search">
+        <div class="card-h"><h2>Search preferences</h2><span class="n">what "Pull new postings" looks for</span></div>
+        <p class="hint">A posting is kept when its title contains one of your target words and none of the excluded words. Your skills above are used automatically to score how well each posting matches.</p>
+        <div class="suggest-row">
+          <button type="button" class="btn btn-ghost" id="s_suggest">Suggest from my resume</button>
+          <span class="hint">Picks the kinds of roles your skills and past job titles point to (Angular or React means frontend and full stack), skips titles above or below your experience, and keeps words you added yourself.</span>
+        </div>
+        <ul class="why" id="s_why" hidden aria-label="Why these words"></ul>
+        <div class="grid">
+          <div class="field"><label class="l" for="s_include">Target title words, one per line (a pull keeps only titles containing one; left empty, they're worked out from your resume)</label><textarea id="s_include" style="min-height:150px" placeholder="frontend&#10;full stack&#10;software engineer&#10;react&#10;typescript"></textarea></div>
+          <div class="field"><label class="l" for="s_exclude">Excluded title words, one per line</label><textarea id="s_exclude" style="min-height:150px" placeholder="intern&#10;junior&#10;manager&#10;mobile&#10;devops"></textarea></div>
+          <div class="field"><label class="l" for="s_min">Minimum match score to keep a posting</label>
+            <select id="s_min"><option value="2">2, keep almost everything</option><option value="4">4, balanced</option><option value="8">8, strong matches only</option></select></div>
+          <div class="field"><label class="l" for="s_years">Experience a posting may ask for</label>
+            <select id="s_years">
+              <option value="0">no more than my own years</option>
+              <option value="1">up to 1 year more</option>
+              <option value="2">up to 2 years more</option>
+              <option value="3">up to 3 years more</option>
+              <option value="5">up to 5 years more</option>
+              <option value="">any - never hide a posting for this</option>
+            </select>
+            <div class="loc-result" id="s_years_note" aria-live="polite"></div></div>
+          <div class="field full">
+            <label class="intern-box"><input type="checkbox" id="s_intern">
+              <span><b>Internships only</b><span class="sub" id="s_intern_sub">Pulls keep only internship postings (intern, internship, co-op) for your target roles, and skip senior, lead and manager titles. Untick to go back to regular jobs.</span></span></label>
+          </div>
+          <div class="field full"><label class="l" for="s_never">Never apply to these companies, one per line</label><textarea id="s_never" style="min-height:70px" placeholder="Your current employer&#10;Companies you have already been rejected by"></textarea></div>
+        </div>
+        <div class="card-h" style="margin-top:18px"><h2 style="font-size:14px">Where you want to work</h2><span class="n">applies to every pull</span></div>
+        <p class="hint">Remote postings must be open to one of your countries; a posting that just says "Remote" with no country is kept. Hybrid and on-site postings are kept only within your commute distance from home.</p>
+        <div class="modes" role="radiogroup" aria-label="Work type">
+          <label class="mode"><input type="radio" name="s_mode" value="remote"><span><b>Remote only</b><span class="sub">No commuting at all.</span></span></label>
+          <label class="mode"><input type="radio" name="s_mode" value="remote_and_local"><span><b>Remote, plus hybrid or on-site near me</b><span class="sub">Remote jobs in your countries, and office jobs within your commute distance.</span></span></label>
+          <label class="mode"><input type="radio" name="s_mode" value="local"><span><b>Hybrid or on-site near me only</b><span class="sub">Only office jobs within your commute distance.</span></span></label>
+        </div>
+        <div class="field full" style="margin-top:14px"><label class="l" for="s_country_add">Countries</label>
+          <div class="chips" id="s_countries"></div>
+          <select id="s_country_add" style="max-width:280px"><option value="">Add a country…</option></select>
+        </div>
+        <div class="grid" id="s_local" style="margin-top:14px">
+          <div class="field"><label class="l" for="s_home" id="s_home_l">Home ZIP code</label>
+            <div class="inline-row"><input type="text" id="s_home" placeholder="5-digit ZIP, e.g. 10001" autocomplete="postal-code"><button type="button" class="btn btn-ghost" id="s_home_check">Check</button></div>
+            <div class="loc-result" id="s_home_result" aria-live="polite"></div>
+          </div>
+          <div class="field"><label class="l" for="s_miles" id="s_miles_l">Maximum commute distance, in miles</label><input type="number" id="s_miles" min="1" max="500" step="1" value="25"></div>
+          <div class="field full"><ul class="nearby" id="s_nearby" aria-label="Major cities near home"></ul></div>
+        </div>
+        <div class="card-h" style="margin-top:18px"><h2 style="font-size:14px">Optional: Google for Jobs and Adzuna</h2><span class="n">free API keys</span></div>
+        <p class="hint">Google has no public jobs API. JSearch on RapidAPI aggregates Google for Jobs listings and has a free tier. Adzuna offers a free developer key. Leave blank to skip both.</p>
+        <div class="grid three">
+          <div class="field"><label class="l" for="k_jsearch">JSearch RapidAPI key</label><input type="text" id="k_jsearch" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label class="l" for="k_adz_id">Adzuna app id</label><input type="text" id="k_adz_id" autocomplete="off" spellcheck="false"></div>
+          <div class="field"><label class="l" for="k_adz_key">Adzuna app key</label><input type="text" id="k_adz_key" autocomplete="off" spellcheck="false"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="savebar">
+  <span class="msg" id="statusMsg">Saving rebuilds master_resume.docx and its PDF.</span>
+  <button type="button" class="btn btn-primary" id="saveBtn" onclick="save()">Save and build my resume</button>
+</div>
+
+<script>
+let state = { achievements: [], skills: [], experience: [], education: [] };
+let dirty = false;  // edits not saved yet - leaving the page asks first
+const $ = (id) => document.getElementById(id);
+function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+const REMOVE = (key, idx) => `<button type="button" class="remove" title="Remove" onclick="removeItem('${key}', ${idx}, this)"><svg><use href="#i-x"/></svg></button>`;
+
+let toastTimer = null;
+function toast(msg, ms = 3000) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = el("div", "toast", esc(msg)); document.body.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), ms);
+}
+
+function addAchievement(value) {
+  const idx = state.achievements.length;
+  state.achievements.push(value || "");
+  const item = el("div", "item");
+  item.innerHTML = `${REMOVE("achievements", idx)}
+    <textarea class="short" placeholder="Reduced build time 40% by…" onchange="state.achievements[${idx}] = this.value">${esc(value || "")}</textarea>`;
+  $("achievementsList").appendChild(item);
+}
+
+function addSkillCategory(cat, val) {
+  const idx = state.skills.length;
+  state.skills.push({ category: cat || "", value: val || "" });
+  const item = el("div", "item");
+  item.innerHTML = `${REMOVE("skills", idx)}
+    <div class="field"><label class="l">Category</label><input type="text" value="${esc(cat || "")}" placeholder="Languages &amp; Frameworks" onchange="state.skills[${idx}].category = this.value"></div>
+    <div class="field"><label class="l">Skills, comma-separated</label><textarea class="short" onchange="state.skills[${idx}].value = this.value">${esc(val || "")}</textarea></div>`;
+  $("skillsList").appendChild(item);
+}
+
+function addExperience(company, title, dates, bullets) {
+  const idx = state.experience.length;
+  state.experience.push({ company: company || "", title: title || "", dates: dates || "", bullets: bullets || [""] });
+  const item = el("div", "item");
+  const bulletsText = (bullets || [""]).join("\n");
+  item.innerHTML = `${REMOVE("experience", idx)}
+    <div class="grid">
+      <div class="field"><label class="l">Company</label><input type="text" value="${esc(company || "")}" onchange="state.experience[${idx}].company = this.value"></div>
+      <div class="field"><label class="l">Title</label><input type="text" value="${esc(title || "")}" onchange="state.experience[${idx}].title = this.value"></div>
+    </div>
+    <div class="field"><label class="l">Dates</label><input type="text" value="${esc(dates || "")}" placeholder="Jan 2020 – Present" onchange="state.experience[${idx}].dates = this.value"></div>
+    <div class="field"><label class="l">Bullets, one per line</label><textarea style="min-height:120px" onchange="state.experience[${idx}].bullets = this.value.split('\\n').filter(x => x.trim())">${esc(bulletsText)}</textarea></div>`;
+  $("experienceList").appendChild(item);
+}
+
+function addEducation(school, degree) {
+  const idx = state.education.length;
+  state.education.push({ school: school || "", degree: degree || "" });
+  const item = el("div", "item");
+  item.innerHTML = `${REMOVE("education", idx)}
+    <div class="grid">
+      <div class="field"><label class="l">School</label><input type="text" value="${esc(school || "")}" onchange="state.education[${idx}].school = this.value"></div>
+      <div class="field"><label class="l">Degree</label><input type="text" value="${esc(degree || "")}" onchange="state.education[${idx}].degree = this.value"></div>
+    </div>`;
+  $("educationList").appendChild(item);
+}
+
+function removeItem(key, idx, btn) {
+  dirty = true;
+  state[key][idx] = null;
+  btn.closest(".item").remove();
+}
+
+/* ---------- upload ---------- */
+async function extract(file) {
+  if (!file) return;
+  const fd = new FormData(); fd.append("file", file);
+  $("extractedWrap").hidden = false;
+  $("extractedName").textContent = file.name;
+  $("extractedBox").textContent = "Extracting…";
+  try {
+    const res = await fetch("/api/setup/extract-resume", { method: "POST", body: fd });
+    const data = await res.json();
+    $("extractedBox").textContent = data.text || data.error || "(no text found)";
+    if (data.parsed) applyParsed(data.parsed);
+    else if (data.text) toast("Couldn't pick out sections from this file - the text is below to copy from.", 6000);
+  } catch (err) { $("extractedBox").textContent = "Could not read the file: " + err; }
+}
+
+// Fill the form from what scripts/resume_parser.py read. Only empty fields and empty sections are
+// filled, so nothing typed or saved before is overwritten.
+const LIST_IDS = { achievements: "achievementsList", skills: "skillsList", experience: "experienceList", education: "educationList" };
+function sectionEmpty(key) {
+  const blank = (v) => Array.isArray(v) ? v.every(blank) : (v && typeof v === "object") ? Object.values(v).every(blank) : !String(v ?? "").trim();
+  return state[key].every(x => x === null || blank(x));
+}
+function applyParsed(p) {
+  dirty = true;
+  const filled = [], missing = [];
+  const setIf = (id, v) => { const e = $(id); if (v && e && !e.value.trim()) { e.value = v; return true; } return false; };
+  const c = p.contact || {}, pr = p.profile || {};
+  [["c_name", c.name, "name"], ["c_email", c.email, "email"], ["c_phone", c.phone, "phone"],
+   ["c_location", c.location, "location"], ["c_linkedin", c.linkedin, "LinkedIn"], ["summary", p.summary, "summary"]]
+    .forEach(([id, v, label]) => { if (setIf(id, v)) filled.push(label); else if (!v) missing.push(label); });
+  [["p_first_name", pr.first_name], ["p_last_name", pr.last_name], ["p_city", pr.city], ["p_state", pr.state], ["p_github", pr.github]]
+    .forEach(([id, v]) => setIf(id, v));
+  const lists = [
+    ["achievements", p.achievements, (a) => addAchievement(a), "achievement"],
+    ["skills", p.skills, (s) => addSkillCategory(s.category, s.value), "skill group"],
+    ["experience", p.experience, (j) => addExperience(j.company, j.title, j.dates, j.bullets.length ? j.bullets : [""]), "job"],
+    ["education", p.education, (e) => addEducation(e.school, e.degree), "school"],
+  ];
+  for (const [key, items, add, label] of lists) {
+    if (!items || !items.length) { missing.push(label + "s"); continue; }
+    if (!sectionEmpty(key)) continue;
+    state[key] = []; $(LIST_IDS[key]).innerHTML = "";
+    items.forEach(add);
+    filled.push(`${items.length} ${label}${items.length === 1 ? "" : "s"}`);
+  }
+  toast(filled.length
+    ? `Filled from your resume: ${filled.join(", ")}.${missing.length ? ` Not found: ${missing.join(", ")}.` : ""} Check everything before saving.`
+    : "Nothing new to fill - the form already has these sections.", 9000);
+  suggestSearch(true);  // title words from the new resume, where the boxes are empty or untouched suggestions
+}
+$("resumeFile").addEventListener("change", (e) => extract(e.target.files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => extract(e.dataTransfer.files[0]));
+async function uploadCoverLetter(file) {
+  if (!file) return;
+  const fd = new FormData(); fd.append("file", file);
+  $("clStatus").textContent = "uploading…";
+  try {
+    const res = await fetch("/api/setup/cover-letter", { method: "POST", body: fd });
+    const data = await res.json();
+    if (!data.ok) { $("clStatus").textContent = "not saved"; toast(data.error || "Could not save the cover letter."); return; }
+    $("clStatus").textContent = data.has_marker ? "uploaded" : "uploaded, but no {{title}} / {{company}} found";
+    toast(data.has_marker ? "Cover letter saved." : "Saved, but add {{title}} and {{company}} to the letter so it can be tailored.", 6000);
+  } catch (err) { $("clStatus").textContent = "not saved"; toast("Upload failed: " + err); }
+}
+$("coverLetterFile").addEventListener("change", (e) => uploadCoverLetter(e.target.files[0]));
+const clDrop = $("clDrop");
+["dragenter", "dragover"].forEach(ev => clDrop.addEventListener(ev, (e) => { e.preventDefault(); clDrop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => clDrop.addEventListener(ev, (e) => { e.preventDefault(); clDrop.classList.remove("over"); }));
+clDrop.addEventListener("drop", (e) => uploadCoverLetter(e.dataTransfer.files[0]));
+
+function copyExtracted() { navigator.clipboard.writeText($("extractedBox").textContent).then(() => toast("Copied."), () => toast("Clipboard blocked. Select the text and copy it.")); }
+
+/* ---------- section nav highlight ---------- */
+const links = [...document.querySelectorAll("#sectionNav a")];
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section.card").forEach(s => obs.observe(s));
+
+/* ---------- where you want to work ---------- */
+const workLoc = { countries: [], names: {}, resolved: null, timer: null, unit: "mi" };
+const KM_PER_MILE = 1.609344;
+// Germany mode (scripts/geo.py market): Germany among the countries and the US not. Postcodes,
+// km and German work-permit wording then; everything else stays as it was.
+function germanyMode() { return workLoc.countries.includes("DE") && !workLoc.countries.includes("US"); }
+function milesFromBox() {
+  const v = parseFloat($("s_miles").value) || 25;
+  return workLoc.unit === "km" ? v / KM_PER_MILE : v;
+}
+function updateMarketUI() {
+  const de = germanyMode(), unit = de ? "km" : "mi";
+  if (unit !== workLoc.unit) {  // keep the same radius when the unit changes
+    const v = parseFloat($("s_miles").value);
+    if (v) $("s_miles").value = Math.round(unit === "km" ? v * KM_PER_MILE : v / KM_PER_MILE);
+    workLoc.unit = unit;
+  }
+  $("s_home_l").textContent = de ? "Home postcode or city" : "Home ZIP code";
+  $("s_home").placeholder = de ? "e.g. 10115 or Berlin" : "5-digit ZIP, e.g. 10001";
+  $("s_miles_l").textContent = de ? "Maximum commute distance, in km" : "Maximum commute distance, in miles";
+  $("p_state_l").textContent = de ? "State (Bundesland)" : "State";
+  $("p_authorized_l").textContent = de ? "Allowed to work in Germany?" : "Authorized to work in this country?";
+  $("p_sponsorship_l").textContent = de ? "Need a visa or work permit (e.g. EU Blue Card)?" : "Need sponsorship now or in future?";
+  $("p_salary").placeholder = de ? "e.g. €70,000/yr" : "e.g. $150,000/yr";
+  $("s_intern_sub").textContent = de
+    ? "Pulls keep only internships and working-student jobs (Praktikum, Praktikant, Werkstudent, intern) for your target roles, and skip senior, lead and manager titles. Untick to go back to regular jobs."
+    : "Pulls keep only internship postings (intern, internship, co-op) for your target roles, and skip senior, lead and manager titles. Untick to go back to regular jobs.";
+  if (de && (!$("p_country").value.trim() || $("p_country").value === "United States")) $("p_country").value = "Germany";
+}
+const htmlEsc = (s) => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+function workMode() { return (document.querySelector('input[name="s_mode"]:checked') || {}).value || "remote"; }
+
+function renderCountries() {
+  $("s_countries").innerHTML = workLoc.countries.map(c => {
+    const name = htmlEsc(workLoc.names[c] || c);
+    return `<span class="chip">${name}<button type="button" aria-label="Remove ${name}" onclick="removeCountry('${c}')">×</button></span>`;
+  }).join("");
+  updateMarketUI();
+}
+function removeCountry(code) {
+  if (workLoc.countries.length === 1) { toast("Keep at least one country."); return; }
+  workLoc.countries = workLoc.countries.filter(c => c !== code);
+  renderCountries();
+}
+
+function updateLocalVisibility() {
+  $("s_local").hidden = workMode() === "remote";
+  if (workMode() !== "remote" && !$("s_home").value.trim()) {
+    $("s_home_result").className = "loc-result";
+    $("s_home_result").textContent = "Without a home location, hybrid and on-site postings anywhere in your countries are kept.";
+  }
+}
+
+async function checkHome() {
+  const q = $("s_home").value.trim();
+  const out = $("s_home_result");
+  if (!q) { workLoc.resolved = null; $("s_nearby").innerHTML = ""; updateLocalVisibility(); return false; }
+  out.className = "loc-result"; out.textContent = "Checking…";
+  try {
+    const res = await fetch(`/api/geo/resolve?q=${encodeURIComponent(q)}&miles=${encodeURIComponent(milesFromBox())}&countries=${encodeURIComponent(workLoc.countries.join(","))}`);
+    const data = await res.json();
+    if (!data.ok) {
+      workLoc.resolved = null; $("s_nearby").innerHTML = "";
+      out.className = "loc-result err"; out.textContent = data.error;
+      return false;
+    }
+    workLoc.resolved = data.place;
+    out.className = "loc-result ok"; out.textContent = `Found ${data.place.name}`;
+    $("s_nearby").innerHTML = data.nearby.map(c =>
+      `<li class="${c.within ? "in" : ""}">${htmlEsc(c.name)}: ${c.km != null ? c.km + " km" : c.miles + " mi"}, ${c.within ? "in range" : "too far"}</li>`).join("");
+    return true;
+  } catch (e) {
+    out.className = "loc-result err"; out.textContent = "Could not check this location right now.";
+    return false;
+  }
+}
+
+function initLocation(sc, options, profile) {
+  workLoc.names = Object.fromEntries(options.map(o => [o.code, o.name]));
+  options.forEach(o => $("s_country_add").add(new Option(o.name, o.code)));
+  const saved = (sc.countries || []).filter(c => workLoc.names[c]);
+  workLoc.countries = saved.length ? saved : ["US"];
+  $("s_miles").value = sc.max_distance_miles || 25;  // exact miles, converted to km below for a Germany profile
+  renderCountries();
+  if (workLoc.unit === "mi") $("s_miles").value = Math.round(parseFloat($("s_miles").value));
+  const mode = sc.work_mode || (sc.remote_required === false ? "remote_and_local" : "remote");
+  (document.querySelector(`input[name="s_mode"][value="${mode}"]`) || document.querySelector('input[name="s_mode"]')).checked = true;
+  if (sc.home_location) {
+    $("s_home").value = sc.home_location.zip || sc.home_location.name;
+    workLoc.resolved = sc.home_location;
+  } else if (profile && profile.address && profile.address.zip) {
+    $("s_home").value = profile.address.zip;
+  }
+  updateLocalVisibility();
+  if (workMode() !== "remote" && $("s_home").value.trim()) checkHome();
+}
+
+$("s_country_add").addEventListener("change", (e) => {
+  const code = e.target.value; e.target.value = "";
+  if (code && !workLoc.countries.includes(code)) { workLoc.countries.push(code); renderCountries(); }
+});
+document.querySelectorAll('input[name="s_mode"]').forEach(r => r.addEventListener("change", () => {
+  updateLocalVisibility();
+  if (workMode() !== "remote" && $("s_home").value.trim()) checkHome();
+}));
+$("s_home").addEventListener("input", () => {
+  workLoc.resolved = null; $("s_nearby").innerHTML = "";
+  $("s_home_result").className = "loc-result"; $("s_home_result").textContent = "Press Check to confirm the place.";
+});
+$("s_home").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); checkHome(); } });
+$("s_home_check").addEventListener("click", checkHome);
+$("s_miles").addEventListener("input", () => {
+  clearTimeout(workLoc.timer);
+  workLoc.timer = setTimeout(() => { if ($("s_home").value.trim()) checkHome(); }, 400);
+});
+
+/* ---------- load ---------- */
+async function loadExisting() {
+  let data;
+  try {
+    const res = await fetch("/api/setup/data");
+    data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "the dashboard answered " + res.status);
+  } catch (err) {
+    // Don't leave an empty form with Save enabled: saving it would replace the real resume.
+    $("statusMsg").textContent = "Could not load your saved details: " + (err.message || err) + ". Reload the page before editing.";
+    $("statusMsg").className = "msg err";
+    $("saveBtn").disabled = true;
+    return;
+  }
+  if (data.resume_content) {
+    const rc = data.resume_content;
+    if (rc.contact) {
+      $("c_name").value = rc.contact.name || "";
+      $("c_location").value = rc.contact.location || "";
+      $("c_phone").value = rc.contact.phone || "";
+      $("c_email").value = rc.contact.email || "";
+      $("c_linkedin").value = rc.contact.linkedin || "";
+    }
+    if (rc.summary) $("summary").value = rc.summary.general || Object.values(rc.summary)[0] || "";
+    const achievements = rc.achievements ? (rc.achievements.general || Object.values(rc.achievements)[0] || []) : [];
+    achievements.forEach(a => addAchievement(a));
+    if (rc.skills) {
+      Object.entries(rc.skills).forEach(([cat, entry]) => {
+        const val = entry.value || entry.general || Object.values(entry).find(v => typeof v === "string") || "";
+        addSkillCategory(cat, val);
+      });
+    }
+    (rc.experience || []).forEach(job => {
+      const bullets = job.general_bullets || job.bullets || job.ai_bullets || [];
+      addExperience(job.company, job.title, job.dates, bullets);
+    });
+    (rc.education || []).forEach(ed => addEducation(ed.school, ed.degree));
+  }
+  if (data.profile) {
+    const p = data.profile;
+    $("p_first_name").value = p.first_name || "";
+    $("p_last_name").value = p.last_name || "";
+    if (p.address) {
+      $("p_city").value = p.address.city || "";
+      $("p_state").value = p.address.state || "";
+      $("p_zip").value = p.address.zip || "";
+      $("p_country").value = p.address.country || "United States";
+    }
+    if (p.links) {
+      $("p_github").value = p.links.github || "";
+      $("p_portfolio").value = p.links.portfolio || "";
+    }
+    if (p.compensation) $("p_salary").value = p.compensation.desired_salary || "";
+    if (p.work_authorization) {
+      const auth = p.work_authorization.authorized_to_work ?? p.work_authorization.authorized_to_work_in_us;  // older profiles: the US-only key
+      $("p_authorized").value = auth == null ? "" : String(auth);
+      $("p_sponsorship").value = p.work_authorization.requires_sponsorship_now_or_future === null ? "" : String(p.work_authorization.requires_sponsorship_now_or_future);
+    }
+    if (p.availability) {
+      const rp = p.availability.remote_preference || "";
+      const sel = $("p_remote");
+      if (rp && ![...sel.options].some(o => o.value === rp)) sel.add(new Option(rp, rp));
+      sel.value = rp;
+      $("p_notice").value = p.availability.notice_period || "";
+      $("p_relocate").value = p.availability.willing_to_relocate === null ? "" : String(p.availability.willing_to_relocate);
+    }
+  }
+  const sc = data.search || {};
+  $("s_include").value = (sc.title_include || []).join("\n");
+  $("s_exclude").value = (sc.title_exclude || []).join("\n");
+  if (sc.suggested && sc.suggestion) {  // nothing saved yet: the boxes hold words from the resume
+    $("s_include").dataset.auto = "1"; $("s_exclude").dataset.auto = "1";
+    suggestedQueries = sc.suggestion.aggregator_queries || null;
+    renderWhy(sc.suggestion);
+  }
+  initLocation(sc, data.country_options || [], data.profile);
+  const ms = String(sc.min_score ?? 4);
+  if (![...$("s_min").options].some(o => o.value === ms)) $("s_min").add(new Option(ms + ", custom", ms));
+  $("s_min").value = ms;
+  $("s_intern").checked = !!sc.internship_only;
+  const over = sc.max_years_over;
+  $("s_years").value = over === null ? "" : String(over ?? 2);
+  myYears = sc.my_years ?? null;
+  showYearsNote();
+  $("s_years").addEventListener("change", showYearsNote);
+  $("s_never").value = (data.never_apply || []).join("\n");
+  const keys = sc.api_keys || {};
+  $("k_jsearch").value = keys.jsearch_rapidapi_key || "";
+  $("k_adz_id").value = keys.adzuna_app_id || "";
+  $("k_adz_key").value = keys.adzuna_app_key || "";
+  $("clStatus").textContent = data.has_cover_letter ? "uploaded" : "none uploaded";
+  if (!state.achievements.length) addAchievement();
+  if (!state.skills.length) addSkillCategory();
+  if (!state.experience.length) addExperience();
+  if (!state.education.length) addEducation();
+}
+
+function toBoolOrNull(v) { return v === "" ? null : v === "true"; }
+
+/* ---------- how much experience a posting may ask for ---------- */
+let myYears = null;  // worked out from your job dates
+
+function showYearsNote() {
+  const el = $("s_years_note");
+  const raw = $("s_years").value;
+  if (myYears === null || myYears === undefined) {
+    el.textContent = "Add your jobs and their dates above and this follows your own years automatically.";
+    return;
+  }
+  const yrs = `${myYears} year${myYears === 1 ? "" : "s"}`;
+  el.textContent = raw === ""
+    ? `Your resume shows about ${yrs}. Postings are kept however much they ask for.`
+    : `Your resume shows about ${yrs}, so postings asking for more than ${myYears + Number(raw)} years are hidden.`;
+}
+
+/* ---------- search preferences from the resume ---------- */
+let suggestedQueries = null;  // job-site search phrases that go with the last suggestion used
+
+// The roles found in the resume as tick boxes (changing them refills the title boxes), then why.
+function renderWhy(s) {
+  const ul = $("s_why");
+  ul.innerHTML = "";
+  const opts = (s && s.options) || [];
+  if (opts.length) {
+    const li = document.createElement("li");
+    li.className = "roles";
+    li.append("Roles to search for: ");
+    opts.forEach(o => {
+      const lab = document.createElement("label");
+      lab.className = "role";
+      if (o.evidence) lab.title = "From your resume: " + o.evidence;
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = o.key; cb.checked = o.picked;
+      cb.addEventListener("change", () => {
+        const keys = [...ul.querySelectorAll(".role input:checked")].map(x => x.value);
+        if (!keys.length) { cb.checked = true; toast("Keep at least one kind of role."); return; }
+        suggestSearch(false, keys, true);
+      });
+      lab.append(cb, " " + o.label);
+      li.appendChild(lab);
+    });
+    ul.appendChild(li);
+  }
+  ((s && s.why) || []).forEach(line => { const li = document.createElement("li"); li.textContent = line; ul.appendChild(li); });
+  ul.hidden = !ul.children.length;
+}
+
+// auto = after a resume upload: only fill boxes that are empty or still hold an untouched suggestion.
+function applySuggestion(s, auto) {
+  if (!s || !(s.title_include || []).length) return false;
+  let filled = false;
+  [["s_include", s.title_include], ["s_exclude", s.title_exclude || []]].forEach(([id, words]) => {
+    const box = $(id);
+    if (auto && box.value.trim() && box.dataset.auto !== "1") return;
+    box.value = words.join("\n"); box.dataset.auto = "1"; filled = true;
+  });
+  if (filled) { suggestedQueries = s.aggregator_queries || null; renderWhy(s); }
+  return filled;
+}
+
+// families = the ticked role keys (null: let the resume decide); quiet = no toast (role ticks).
+async function suggestSearch(auto = false, families = null, quiet = false) {
+  const lines = (id) => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
+  let s;
+  try {
+    const res = await fetch("/api/setup/suggest-search", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resume_content: collectResume(), title_include: lines("s_include"), title_exclude: lines("s_exclude"),
+                             countries: workLoc.countries, ...(families ? { families } : {}) }) });
+    s = await res.json();
+  } catch (err) { if (!auto) toast("Could not work out suggestions: " + err); return; }
+  if (!(s.title_include || []).length) {
+    if (!auto) toast("Add your skills and experience first - the suggestion is worked out from them.");
+    return;
+  }
+  if (applySuggestion(s, auto) && !auto && !quiet) toast("Filled from your resume - check the words, then save.");
+}
+$("s_suggest").addEventListener("click", () => suggestSearch(false));
+["s_include", "s_exclude"].forEach(id => $(id).addEventListener("input", () => { delete $(id).dataset.auto; }));
+
+function collectResume() {
+  return {
+    contact: { name: $("c_name").value, location: $("c_location").value, phone: $("c_phone").value, email: $("c_email").value, linkedin: $("c_linkedin").value },
+    summary: { general: $("summary").value },
+    achievements: { general: state.achievements.filter(a => a && a.trim()) },
+    skills: Object.fromEntries(state.skills.filter(s => s && s.category.trim()).map(s => [s.category, { value: s.value }])),
+    experience: state.experience.filter(e => e && e.company.trim()).map(e => ({ company: e.company, title: e.title, dates: e.dates, general_bullets: e.bullets.filter(b => b.trim()) })),
+    education: state.education.filter(e => e && e.school.trim()),
+  };
+}
+
+/* ---------- save ---------- */
+async function save() {
+  const resume_content = collectResume();
+  const profile = {
+    first_name: $("p_first_name").value,
+    last_name: $("p_last_name").value,
+    email: $("c_email").value,
+    phone: $("c_phone").value,
+    address: { city: $("p_city").value, state: $("p_state").value, zip: $("p_zip").value, country: $("p_country").value },
+    links: { linkedin: $("c_linkedin").value, github: $("p_github").value, portfolio: $("p_portfolio").value },
+    work_authorization: { authorized_to_work: toBoolOrNull($("p_authorized").value), authorized_to_work_in_us: toBoolOrNull($("p_authorized").value), requires_sponsorship_now_or_future: toBoolOrNull($("p_sponsorship").value), notes: "" },
+    compensation: { desired_salary: $("p_salary").value, salary_type: "", willing_to_negotiate: null },
+    availability: { notice_period: $("p_notice").value, earliest_start_date: "", willing_to_relocate: toBoolOrNull($("p_relocate").value), remote_preference: $("p_remote").value },
+    eeo_demographic_questions: { _note: "Never auto-filled - flagged for manual answer per application.", gender: null, race_ethnicity: null, veteran_status: null, disability_status: null }
+  };
+
+  if (!resume_content.contact.name.trim()) { toast("Add your full name in Contact first."); $("c_name").focus(); return; }
+  if (workMode() !== "remote" && $("s_home").value.trim() && !workLoc.resolved && !(await checkHome())) {
+    toast("Fix your home location in Search preferences first - see the note under it.");
+    $("s_home").focus(); return;
+  }
+
+  const statusEl = $("statusMsg"), btn = $("saveBtn");
+  statusEl.textContent = "Saving and building your resume…"; statusEl.className = "msg";
+  btn.disabled = true;
+  try {
+    const lines = (id) => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
+    const search = {
+      title_include: lines("s_include"), title_exclude: lines("s_exclude"),
+      ...(suggestedQueries ? { aggregator_queries: suggestedQueries } : {}),
+      work_mode: workMode(), countries: workLoc.countries,
+      max_distance_miles: workLoc.unit === "km" ? Math.round(milesFromBox() * 100) / 100 : (parseInt($("s_miles").value, 10) || 25),
+      ...(workMode() !== "remote" ? { home_location: $("s_home").value.trim() } : {}),
+      min_score: parseInt($("s_min").value, 10) || 4,
+      max_years_over: $("s_years").value === "" ? null : parseInt($("s_years").value, 10),
+      internship_only: $("s_intern").checked,
+      api_keys: { jsearch_rapidapi_key: $("k_jsearch").value.trim(), adzuna_app_id: $("k_adz_id").value.trim(), adzuna_app_key: $("k_adz_key").value.trim() },
+    };
+    const never_apply = lines("s_never");
+    const res = await fetch("/api/setup/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ resume_content, profile, search, never_apply }) });
+    const data = await res.json();
+    if (data.ok) {
+      dirty = false;
+      if (data.build_error) {
+        // Stay here: the details are saved, but the person needs to read what went wrong.
+        statusEl.textContent = "Saved, but the resume file could not be built: " + data.build_error + " ";
+        statusEl.className = "msg err";
+        const back = document.createElement("a");
+        back.href = "/"; back.textContent = "Go to dashboard";
+        statusEl.appendChild(back);
+        btn.disabled = false;
+      } else {
+        statusEl.textContent = "Saved. Resume rebuilt."; statusEl.className = "msg ok";
+        toast("Saved. Returning to the dashboard.");
+        setTimeout(() => window.location.href = "/", 1200);
+      }
+    } else {
+      statusEl.textContent = "Could not save: " + (data.error || "unknown error"); statusEl.className = "msg err"; btn.disabled = false;
+    }
+  } catch (err) { statusEl.textContent = "Could not save: " + err; statusEl.className = "msg err"; btn.disabled = false; }
+}
+
+loadExisting().then(() => { dirty = false; });
+document.querySelector(".content").addEventListener("input", () => { dirty = true; });
+document.querySelector(".content").addEventListener("change", () => { dirty = true; });
+document.querySelector(".content").addEventListener("click", (e) => { if (e.target.closest("button.add:not([onclick^='copy'])")) dirty = true; });
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
+
+{% endraw %}

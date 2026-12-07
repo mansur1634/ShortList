@@ -1,0 +1,61 @@
+{
+  "contact": {
+    "name": "Alex Example",
+    "location": "Austin, TX",
+    "phone": "+1 555 0100",
+    "email": "alex@example.com",
+    "linkedin": "linkedin.com/in/alex-example"
+  },
+  "summary": {
+    "general": "Machine learning engineer with 6 years of experience building and deploying NLP and retrieval systems in Python. Comfortable across the stack: data pipelines, model training and evaluation, and the services that put models in front of users."
+  },
+  "achievements": {
+    "general": [
+      "Built a retrieval-augmented generation service on PyTorch and FastAPI that answers support questions from 40,000 internal documents.",
+      "Cut model inference cost by moving batch scoring from always-on GPUs to scheduled jobs on AWS.",
+      "Designed an offline evaluation harness for LLM outputs used by three product teams.",
+      "Mentored four engineers and led the team's move to reproducible training runs with MLflow."
+    ]
+  },
+  "skills": {
+    "Languages": {"value": "Python, SQL, TypeScript, Bash"},
+    "ML & AI": {"value": "PyTorch, scikit-learn, Hugging Face Transformers, LangChain, RAG, embeddings, vector search, LLM evaluation"},
+    "Data & Infrastructure": {"value": "AWS (S3, EC2, Lambda), Docker, Kubernetes, Airflow, PostgreSQL, Redis, Kafka"},
+    "Engineering Practices": {"value": "FastAPI, REST APIs, CI/CD, GitHub Actions, pytest, system design, Agile/Scrum"}
+  },
+  "experience": [
+    {
+      "company": "Northwind Analytics",
+      "title": "Senior Machine Learning Engineer",
+      "dates": "Mar 2022 - Present",
+      "general_bullets": [
+        "Own the retrieval and ranking stack behind a support assistant used by 2,000 agents, built with PyTorch, embeddings and PostgreSQL.",
+        "Wrote the evaluation harness that scores LLM answers against reference documents before every release.",
+        "Moved nightly batch inference to Airflow and AWS Lambda, removing a fleet of idle GPU instances.",
+        "Run weekly design reviews and mentor four engineers."
+      ]
+    },
+    {
+      "company": "Contoso Labs",
+      "title": "Machine Learning Engineer",
+      "dates": "Jun 2019 - Feb 2022",
+      "general_bullets": [
+        "Trained and shipped text classification models with scikit-learn and PyTorch for a document-triage product.",
+        "Built Kafka-based ingestion for labelled feedback and automated retraining.",
+        "Containerised services with Docker and deployed them to Kubernetes with GitHub Actions."
+      ]
+    },
+    {
+      "company": "Fabrikam Software",
+      "title": "Software Engineer",
+      "dates": "Aug 2018 - May 2019",
+      "general_bullets": [
+        "Built REST APIs in Python and PostgreSQL for an internal analytics dashboard.",
+        "Added automated tests with pytest and set up CI for the team's repositories."
+      ]
+    }
+  ],
+  "education": [
+    {"school": "Example State University", "degree": "B.S., Computer Science"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "first_name": "Alex",
+  "last_name": "Example",
+  "email": "alex@example.com",
+  "phone": "+1 555 0100",
+  "address": {
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "country": "United States"
+  },
+  "links": {
+    "linkedin": "linkedin.com/in/alex-example",
+    "github": "github.com/alex-example",
+    "portfolio": ""
+  },
+  "work_authorization": {
+    "authorized_to_work_in_us": "Yes",
+    "requires_sponsorship_now_or_future": "No",
+    "notes": ""
+  },
+  "compensation": {
+    "desired_salary": "",
+    "salary_type": "annual",
+    "willing_to_negotiate": "Yes"
+  },
+  "availability": {
+    "notice_period": "2 weeks",
+    "willing_to_relocate": "No",
+    "remote_preference": "Remote",
+    "earliest_start_date": ""
+  },
+  "eeo_demographic_questions": {
+    "_note": "Never auto-filled. The app and the extension skip demographic (EEO) questions; answer them yourself on the form."
+  }
+}

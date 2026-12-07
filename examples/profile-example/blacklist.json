@@ -1,0 +1,9 @@
+{
+  "_instructions": "Checked before any job is shown for review. A job matches if the company name contains any exact_names entry (case-insensitive) OR matches any consultancy_keywords entry (case-insensitive substring). Matches are skipped entirely.",
+  "exact_names": [],
+  "consultancy_keywords": {
+    "_note": "Common IT staffing/consultancy/body-shop firms. Add or remove freely.",
+    "values": ["Staffing", "Consultancy", "Consulting Services", "Randstad", "Robert Half", "TEKsystems"]
+  },
+  "additional_notes": []
+}

@@ -1,0 +1,2491 @@
+{% raw %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Apply Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1114" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F6F8;
+    --pane: #FFFFFF;
+    --pane-2: #F8F9FB;
+    --hover: #F1F3F6;
+    --border: #E4E6EB;
+    --border-2: #D0D4DB;
+    --text: #111418;
+    --text-2: #5C6470;
+    --text-3: #8A93A0;
+    --accent: #2F5BEA;
+    --accent-2: #2448C4;
+    --accent-soft: #EAF0FF;
+    --on-accent: #FFFFFF;
+    --green: #1F9D55;
+    --green-soft: #E6F6EC;
+    --red: #D93B3B;
+    --red-soft: #FCECEC;
+    --amber: #B7791F;
+    --amber-soft: #FEF3DD;
+    --shadow-1: 0 1px 2px rgba(17, 20, 24, 0.05);
+    --shadow-2: 0 4px 16px rgba(17, 20, 24, 0.10), 0 1px 3px rgba(17, 20, 24, 0.06);
+    --shadow-3: 0 16px 48px rgba(17, 20, 24, 0.18);
+    --scrim: rgba(17, 20, 24, 0.40);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1114; --pane: #16191E; --pane-2: #1B1F25; --hover: #1F242B;
+      --border: #262B33; --border-2: #353C47;
+      --text: #E7EAEE; --text-2: #9AA3B0; --text-3: #6B7482;
+      --accent: #6C8CFF; --accent-2: #86A0FF; --accent-soft: #1F2A4D; --on-accent: #0B1020;
+      --green: #4CCB7F; --green-soft: #16301F; --red: #F27070; --red-soft: #3A1D1D; --amber: #E1A84A; --amber-soft: #3A2E14;
+      --shadow-1: 0 1px 2px rgba(0,0,0,0.4); --shadow-2: 0 4px 16px rgba(0,0,0,0.5); --shadow-3: 0 16px 48px rgba(0,0,0,0.7);
+      --scrim: rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1114; --pane: #16191E; --pane-2: #1B1F25; --hover: #1F242B; --border: #262B33; --border-2: #353C47;
+    --text: #E7EAEE; --text-2: #9AA3B0; --text-3: #6B7482; --accent: #6C8CFF; --accent-2: #86A0FF; --accent-soft: #1F2A4D; --on-accent: #0B1020;
+    --green: #4CCB7F; --green-soft: #16301F; --red: #F27070; --red-soft: #3A1D1D; --amber: #E1A84A; --amber-soft: #3A2E14;
+    --shadow-1: 0 1px 2px rgba(0,0,0,0.4); --shadow-2: 0 4px 16px rgba(0,0,0,0.5); --shadow-3: 0 16px 48px rgba(0,0,0,0.7); --scrim: rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input, textarea { font: inherit; color: inherit; }
+  svg.i { width: 18px; height: 18px; flex: none; }
+  .num { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+  /* ================= layout ================= */
+  .app { display: grid; grid-template-columns: 232px 400px minmax(0, 1fr); height: 100vh; }
+  .app.tracker { grid-template-columns: 232px minmax(0, 1fr); }
+  .app.tracker .list-pane { display: none; }
+
+  /* ---------- nav ---------- */
+  .nav { background: var(--pane); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 18px 12px 16px; overflow-y: auto; }
+  .brand { padding: 4px 8px 18px; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .brand-name { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 11.5px; color: var(--text-3); }
+  .nav-h { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 8px; margin: 14px 0 6px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 8px; border-radius: 7px; text-align: left; color: var(--text-2); font-weight: 500; line-height: 1.25;
+  }
+  .nav-item svg.i { width: 17px; height: 17px; color: var(--text-3); }
+  .nav-item:hover { background: var(--hover); color: var(--text); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); }
+  .nav-item.active svg.i { color: var(--accent); }
+  .nav-item .lbl { flex: 1; }
+  .nav-item .cnt { font-size: 12px; color: var(--text-3); font-weight: 500; }
+  .nav-item.active .cnt { color: var(--accent); }
+  .nav-item.act { color: var(--text); font-weight: 500; }
+  .nav-item.act svg.i { color: var(--text-2); }
+  .nav-item.act:disabled { color: var(--text-3); cursor: default; }
+  .nav-item .kbd { margin-left: auto; }
+  .nav-foot { margin-top: auto; padding: 12px 8px 0; font-size: 12.5px; color: var(--text-3); line-height: 1.5; }
+  .nav-foot a { display: block; margin-top: 8px; }
+
+  kbd {
+    display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border-2); background: var(--pane);
+    font: 500 11px/1.4 var(--font); color: var(--text-3); text-align: center; box-shadow: 0 1px 0 var(--border-2);
+  }
+
+  /* ---------- list pane ---------- */
+  .list-pane { background: var(--pane); border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .list-head { padding: 14px 14px 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+  .list-title { display: flex; align-items: baseline; justify-content: space-between; }
+  .list-title h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .list-title .sub { font-size: 12.5px; color: var(--text-3); }
+  .list-title .right { display: flex; align-items: center; gap: 10px; }
+  .tbtn { height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 500; color: var(--text-3); display: inline-flex; align-items: center; gap: 4px; }
+  .tbtn:hover { background: var(--red-soft); color: var(--red); }
+  .tbtn svg { width: 13px; height: 13px; }
+  .nav-item.danger { color: var(--text-3); }
+  .nav-item.danger:hover { background: var(--red-soft); color: var(--red); }
+  .nav-item.danger:hover svg.i { color: var(--red); }
+  .nav-item.browse {
+    color: var(--accent); font-weight: 500; border: 1px dashed var(--border-2); background: var(--pane-2);
+  }
+  .nav-item.browse:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .nav-item.browse svg.i { color: var(--accent); }
+  .nav-item.browse-warn {
+    color: var(--amber); font-weight: 500; border: 1px dashed var(--amber); background: var(--amber-soft);
+  }
+  .nav-item.browse-warn:hover { background: var(--amber); color: #fff; }
+  .nav-item.browse-warn:hover svg.i { color: #fff; }
+  .nav-item.browse-warn svg.i { color: var(--amber); }
+  .nav-group { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+  .nav-item .tag {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 999px; flex: none; line-height: 1.4;
+  }
+  .tag-auto { background: var(--green-soft); color: var(--green); }
+  .tag-prompt { background: var(--pane-2); border: 1px solid var(--border); color: var(--text-2); }
+  .tag-warn { background: var(--amber-soft); color: var(--amber); }
+  .nav-item.browse .tag-prompt, .nav-item.browse-warn .tag-warn { margin-left: auto; }
+  #pullProgress { padding: 8px 8px 10px; margin: -2px 0 6px; }
+  #pullProgress .pp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+  #pullProgress .pp-phase { font-size: 12px; font-weight: 600; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #pullProgress .pp-pct { font-size: 12px; font-weight: 700; color: var(--accent); flex: none; }
+  #pullProgress .pp-bar { height: 6px; border-radius: 999px; background: var(--pane-2); overflow: hidden; }
+  #pullProgress .pp-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s ease; }
+  #lastPull { display: block; width: 100%; text-align: left; padding: 2px 10px 8px; font-size: 12px; color: var(--text-3); cursor: pointer; }
+  #lastPull:hover { color: var(--accent); }
+  .ps-head { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+  .ps-list { list-style: none; margin: 0 0 10px; padding: 0; font-size: 13px; }
+  .ps-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border); }
+  .ps-list li .num { color: var(--text-3); flex: none; }
+  #pullSummaryBody details { font-size: 12.5px; margin: 4px 0 10px; }
+  #pullSummaryBody pre { white-space: pre-wrap; word-break: break-word; font-size: 11.5px; color: var(--text-3); max-height: 220px; overflow: auto; margin: 6px 0 0; }
+  #pullProgress .pp-note { font-size: 11px; color: var(--text-3); margin-top: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tooltip {
+    position: fixed; z-index: 50; max-width: 260px; background: var(--text); color: var(--bg);
+    font-size: 12.5px; line-height: 1.45; font-weight: 400; padding: 8px 11px; border-radius: 8px;
+    box-shadow: var(--shadow-2); pointer-events: none; opacity: 0; transform: translateY(2px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  #tooltip.show { opacity: 1; transform: translateY(0); }
+  .dlg .opt { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; margin: 0 0 12px; cursor: pointer; line-height: 1.4; }
+  .dlg .opt input { margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+  .dlg .opt .sub { display: block; font-size: 12.5px; color: var(--text-3); }
+  .dlg .prefs-line { font-size: 12.5px; color: var(--text-3); margin: -4px 0 16px 24px; line-height: 1.45; }
+  .dlg .confirm-in { width: 100%; height: 38px; border: 1px solid var(--border-2); border-radius: 8px; padding: 0 12px; background: var(--pane-2); margin: 4px 0 16px; font-size: 14px; }
+  .dlg .confirm-in:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+  .dlg .warn { background: var(--red-soft); color: var(--red); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; font-weight: 500; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar .search { flex: 1 1 100%; }
+  .search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 8px; background: var(--pane-2); border: 1px solid var(--border); }
+  .search:focus-within { border-color: var(--accent); background: var(--pane); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search svg.i { width: 15px; height: 15px; color: var(--text-3); }
+  .search input { flex: 1; min-width: 0; border: 0; background: none; font-size: 13.5px; }
+  .search input:focus { outline: none; }
+  .search input::placeholder { color: var(--text-3); }
+  .search .clear { color: var(--text-3); display: none; }
+  .search.has .clear { display: block; }
+  .fbtn {
+    height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--pane); color: var(--text-2);
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; white-space: nowrap; position: relative;
+  }
+  .fbtn:hover { background: var(--hover); color: var(--text); }
+  .fbtn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .fbtn svg.i { width: 15px; height: 15px; }
+  .fbtn .n { font-size: 11px; background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 0 6px; }
+  .active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 500; }
+  .chip.hid { background: var(--hover); color: var(--text-2); text-decoration: line-through; }
+  .chip.skill { background: var(--green-soft); color: var(--green); }
+  .chip.loc { background: var(--amber-soft); color: var(--amber); }
+  .chip.sector { background: var(--hover); color: var(--text); border: 1px solid var(--border-2); }
+  .chip.src { background: var(--accent-soft); color: var(--accent); }
+  .chip.found { background: var(--green-soft); color: var(--green); }
+  .chip.mode { background: var(--pane); color: var(--text-2); border: 1px dashed var(--border-2); cursor: pointer; }
+  .chip.mode:hover { color: var(--accent); border-color: var(--accent); }
+  .d-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--hover); color: var(--text-2); border: 1px solid transparent; }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .tag.on { background: var(--green-soft); color: var(--green); }
+  .tag.sec { border-color: var(--border-2); background: var(--pane); }
+  .tag.sec.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .chip button { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; }
+  .chip button:hover { background: rgba(0,0,0,0.08); }
+  .chip button svg { width: 10px; height: 10px; }
+
+  .rows { flex: 1; overflow-y: auto; min-height: 0; }
+  .row {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    padding: 11px 14px; border-bottom: 1px solid var(--border); cursor: pointer; position: relative;
+  }
+  .row:hover { background: var(--hover); }
+  .row.sel { background: var(--accent-soft); }
+  .row.sel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+  .mono { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: #fff; letter-spacing: 0.02em; }
+  .row .t { font-weight: 600; font-size: 13.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .s { font-size: 12.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+  .row .s .co { color: var(--text); font-weight: 500; }
+  .row .r { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-2); }
+  .dot.unreviewed { background: var(--amber); }
+  .dot.reviewed { background: var(--accent); }
+  .dot.approved { background: var(--green); }
+  .dot.rejected { background: var(--red); }
+  .meter { width: 44px; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .row .sc { font-size: 11px; color: var(--text-3); }
+  .rows-empty { padding: 60px 24px; text-align: center; color: var(--text-3); font-size: 13.5px; line-height: 1.5; }
+  .list-foot { padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+  .list-foot .hint kbd { margin: 0 1px; }
+
+  /* ---------- detail pane ---------- */
+  .detail { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--bg); }
+  .d-head { background: var(--pane); border-bottom: 1px solid var(--border); padding: 18px 28px 16px; display: flex; gap: 16px; align-items: flex-start; }
+  .d-back { display: none; }
+  .d-mono { width: 44px; height: 44px; border-radius: 11px; font-size: 15px; flex: none; }
+  .d-titles { flex: 1; min-width: 0; }
+  .d-co { font-size: 13px; color: var(--text-2); font-weight: 500; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .d-co .src { font-size: 11px; color: var(--text-3); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; font-weight: 500; }
+  .d-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 6px; line-height: 1.2; text-wrap: balance; }
+  .d-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-2); }
+  .d-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .d-meta svg.i { width: 14px; height: 14px; color: var(--text-3); }
+  .d-actions { display: flex; gap: 8px; align-items: center; flex: none; }
+  .btn { height: 36px; padding: 0 14px; border-radius: 8px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; white-space: nowrap; transition: transform 0.08s; }
+  .btn:active { transform: scale(0.98); }
+  .btn kbd { margin-left: 2px; background: rgba(255,255,255,0.18); border-color: transparent; color: inherit; box-shadow: none; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-2); }
+  .btn-approve { background: var(--green); color: #fff; }
+  .btn-approve:hover { filter: brightness(1.06); }
+  .btn-reject { background: var(--pane); color: var(--red); border-color: var(--border-2); }
+  .btn-reject:hover { background: var(--red-soft); border-color: var(--red); }
+  .btn-reject kbd { background: var(--red-soft); color: var(--red); }
+  .btn-ghost { background: var(--pane); color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { background: var(--hover); }
+  .btn-ghost kbd { background: var(--pane-2); color: var(--text-3); }
+  .btn-icon { width: 36px; padding: 0; justify-content: center; }
+  .menu-wrap { position: relative; }
+  .menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; background: var(--pane); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: var(--shadow-2); padding: 6px; z-index: 8; display: none;
+  }
+  .menu.open { display: block; }
+  .menu button { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border-radius: 6px; text-align: left; font-size: 13.5px; }
+  .menu button:hover { background: var(--hover); }
+  .menu button.danger { color: var(--red); }
+  .menu hr { border: 0; border-top: 1px solid var(--border); margin: 6px 0; }
+
+  .d-body { flex: 1; overflow-y: auto; padding: 22px 28px 40px; }
+  .banner { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-bottom: 18px; }
+  .banner.amber { background: var(--amber-soft); color: var(--amber); }
+  .banner.green { background: var(--green-soft); color: var(--green); }
+  .banner.blue { background: var(--accent-soft); color: var(--accent); }
+  .banner .txt { flex: 1; }
+  .banner .btn { height: 30px; font-size: 12.5px; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 1280px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--pane); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow-1); }
+  .card.wide { grid-column: 1 / -1; }
+  .card-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .card-h h3 { font-size: 13px; font-weight: 600; margin: 0; color: var(--text); }
+  .card-h .c { font-size: 12px; color: var(--text-3); }
+  .skills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill { font-size: 12.5px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: var(--green-soft); color: var(--green); }
+  .empty-note { font-size: 13px; color: var(--text-3); }
+  .gaps { display: flex; flex-direction: column; gap: 8px; }
+  .gap { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--pane-2); cursor: pointer; }
+  .gap:hover { border-color: var(--border-2); }
+  .gap:has(input:checked) { background: var(--green-soft); border-color: var(--green); }
+  .gap .txt { flex: 1; font-size: 13.5px; }
+  .gap .sub { display: block; font-size: 12px; color: var(--text-3); }
+  .gap:has(input:checked) .sub { color: var(--green); }
+  .switch { position: relative; width: 40px; height: 24px; flex: none; }
+  .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+  .switch .tr { position: absolute; inset: 0; border-radius: 999px; background: var(--border-2); transition: background 0.15s; }
+  .switch .kn { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.15s; }
+  .switch input:checked ~ .tr { background: var(--green); }
+  .switch input:checked ~ .kn { transform: translateX(16px); }
+  .switch input:disabled ~ .tr { opacity: 0.5; }
+  .gap-help { font-size: 12.5px; color: var(--text-3); margin-top: 10px; }
+  .excerpt { white-space: pre-wrap; font-size: 13px; color: var(--text-2); line-height: 1.55; max-height: 320px; overflow: auto; }
+  .notes { width: 100%; min-height: 84px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--pane-2); font-size: 13.5px; line-height: 1.5; }
+  .notes:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--pane); }
+  .note-ro { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+  .detail-empty { flex: 1; display: grid; place-items: center; color: var(--text-3); text-align: center; padding: 40px; font-size: 14px; line-height: 1.6; }
+  .detail-empty .big { font-size: 44px; margin-bottom: 8px; color: var(--border-2); }
+
+  /* ---------- tracker ---------- */
+  .tracker { flex: 1; overflow: auto; padding: 22px 28px; }
+  .tracker h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .tracker .sub { color: var(--text-3); font-size: 13px; margin-bottom: 16px; }
+  .table-wrap { overflow-x: auto; background: var(--pane); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-1); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  th { font-size: 11.5px; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; background: var(--pane-2); }
+  tr:last-child td { border-bottom: 0; }
+  .st { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: var(--hover); white-space: nowrap; }
+  .st.applied { background: var(--green-soft); color: var(--green); }
+  .st.needs { background: var(--amber-soft); color: var(--amber); }
+  .st.failed, .st.skipped { background: var(--red-soft); color: var(--red); }
+
+  /* ---------- company popover / sheet ---------- */
+  .pop {
+    position: absolute; z-index: 20; width: 320px; background: var(--pane); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-2);
+    display: none; flex-direction: column; max-height: 70vh;
+  }
+  .pop.open { display: flex; }
+  .pop-h { padding: 12px 12px 8px; border-bottom: 1px solid var(--border); }
+  .pop-h .row2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .pop-h h4 { margin: 0; font-size: 13px; font-weight: 600; }
+  .pop-h .hint { font-size: 12px; color: var(--text-3); }
+  .pop-list { overflow-y: auto; padding: 6px; }
+  .co-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 26px; gap: 10px; align-items: center; height: 36px; padding: 0 6px 0 8px; border-radius: 7px; cursor: pointer; user-select: none; font-size: 13.5px; }
+  .co-row:hover { background: var(--hover); }
+  .co-row .cb { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border-2); display: grid; place-items: center; color: var(--on-accent); }
+  .co-row.sel .cb { background: var(--accent); border-color: var(--accent); }
+  .co-row .cb svg { width: 11px; height: 11px; display: none; }
+  .co-row.sel .cb svg { display: block; }
+  .co-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .co-row.hid .nm { color: var(--text-3); text-decoration: line-through; }
+  .co-row .n { font-size: 12px; color: var(--text-3); }
+  .co-row .hd { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--text-3); }
+  .co-row .hd:hover { background: var(--red-soft); color: var(--red); }
+  .co-row .hd svg { width: 13px; height: 13px; }
+  .sort-sel { height: 28px; padding: 0 26px 0 9px; border: 1px solid var(--border); border-radius: 8px; background-color: var(--pane); color: var(--text-2); font: inherit; font-size: 12.5px; cursor: pointer; max-width: 150px; }
+  .sort-sel:hover { color: var(--text); border-color: var(--border-2); }
+  .wp-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--amber-soft); color: var(--amber); vertical-align: 1px; }
+  .wp-note { margin-top: 8px; font-size: 12.5px; color: var(--text-2); max-width: 780px; }
+  .wp-note b { color: var(--amber); }
+  .prof-note { font-size: 11.5px; color: var(--text-3); padding-top: 6px; cursor: default; }
+  /* resume-for-this-job card */
+  .ats-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+  .ats-score { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .ats-score.good { color: var(--green); } .ats-score.mid { color: var(--amber); } .ats-score.low { color: var(--red); }
+  .ats-sub { font-size: 12.5px; color: var(--text-2); flex: 1 1 260px; }
+  .ats-links { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  .ats-checks { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+  .ats-checks li { display: flex; gap: 8px; }
+  .ats-checks .ok { color: var(--green); font-weight: 700; } .ats-checks .bad { color: var(--red); font-weight: 700; }
+  .ats-checks .d { color: var(--text-3); }
+  .ats-changes { margin: 4px 0 2px; padding-left: 18px; font-size: 13px; display: grid; gap: 3px; }
+  .ats-changes b { font-weight: 600; }
+  .ats-h { font-size: 11.5px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 6px; }
+  .ats-miss { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ats-miss label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px dashed var(--border-2); cursor: pointer; }
+  .ats-miss label:has(input:checked) { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .ats-miss label .sub { font-size: 11px; opacity: 0.8; }
+  .ats-miss input { accent-color: var(--accent); margin: 0; }
+  .ats-note { font-size: 12px; color: var(--text-3); margin-top: 10px; }
+  .pop-sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); padding: 10px 8px 4px; }
+  .pop-sec:first-child { padding-top: 4px; }
+  .pop-f { padding: 8px 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; }
+  .scrim { position: fixed; inset: 0; background: transparent; z-index: 15; display: none; }
+  .scrim.show { display: block; }
+
+  /* ---------- dialog ---------- */
+  dialog { border: 0; border-radius: 14px; padding: 0; background: var(--pane); color: var(--text); box-shadow: var(--shadow-3); width: min(92vw, 420px); }
+  dialog.dlg-wide { width: min(92vw, 560px); }
+  dialog::backdrop { background: var(--scrim); }
+  .dlg { padding: 22px 22px 18px; }
+  .guide-steps { list-style: none; margin: 0 0 16px; padding: 0; counter-reset: guide-step; }
+  .guide-steps li { counter-increment: guide-step; display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .guide-steps li:last-child { border-bottom: 0; }
+  .guide-steps li::before {
+    content: counter(guide-step); flex: none; width: 22px; height: 22px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .guide-steps .step-body { flex: 1; min-width: 0; }
+  .guide-steps .step-body p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+  .guide-copy-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .guide-copy-row code {
+    flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--pane-2);
+    border: 1px solid var(--border-2); border-radius: 6px; padding: 5px 8px; font-size: 12px;
+  }
+  .guide-copy-row button { flex: none; padding: 5px 10px; font-size: 12px; }
+  .guide-sub { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-3); margin: 18px 0 4px; }
+  .dlg h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .dlg p { margin: 0 0 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.5; }
+  .dlg .btns { display: flex; justify-content: flex-end; gap: 8px; }
+  .work-types { margin: 0 0 14px; }
+  .work-types .opt { margin-bottom: 8px; }
+  .prof-btn { display: block; background: none; border: 0; padding: 6px 0 0; font: inherit; font-size: 11.5px; color: var(--text-3); cursor: pointer; text-align: left; }
+  .prof-btn:hover { color: var(--text); }
+  .prof-btn b { color: var(--text-2); font-weight: 600; }
+  .prof-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; max-height: 40vh; overflow: auto; }
+  .prof-row { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 12px; }
+  .prof-row.on { border-color: var(--accent); }
+  .prof-row .prof-main { flex: 1; min-width: 0; font-size: 13.5px; }
+  .prof-row .sub { display: block; font-size: 12.5px; color: var(--text-3); overflow-wrap: anywhere; }
+  .prof-cur { margin-left: 8px; font-size: 11px; color: var(--accent); font-weight: 600; }
+  .prof-row .prof-del { color: var(--red); }
+  .dlg .prof-only { margin: 2px 0 0; font-size: 12.5px; color: var(--text-3); }
+  .prof-new { border-top: 1px solid var(--border-2); padding-top: 14px; }
+  .prof-new > label { display: block; font-size: 13px; color: var(--text-2); font-weight: 600; }
+  .dlg .prof-new .confirm-in:focus { border-color: var(--accent); box-shadow: none; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .grouped-opts { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
+  .opt-card { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--pane-2); }
+  .opt-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-card b { font-size: 14px; }
+  .opt-card span { font-size: 13px; color: var(--text-2); line-height: 1.45; }
+  .src-pick { border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 12px; margin: 0 0 14px; }
+  .src-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .src-actions button { background: none; border: 0; padding: 0 0 0 10px; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--accent); cursor: pointer; }
+  .src-groups { max-height: 34vh; overflow: auto; }
+  .src-group { margin-bottom: 10px; }
+  .src-group .g-head { display: flex; align-items: center; gap: 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); margin: 0 0 4px; cursor: pointer; }
+  .src-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 2px 10px; }
+  .src-item { display: flex; align-items: center; gap: 6px; font-size: 13px; padding: 2px 0; cursor: pointer; }
+  .src-item input { accent-color: var(--accent); margin: 0; flex: none; }
+  .src-item .n { color: var(--text-3); font-size: 12px; }
+  .src-item.off { color: var(--text-3); }
+  .src-sum { font-size: 12.5px; color: var(--text-3); margin: 8px 0 0; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 40;
+    background: var(--text); color: var(--bg); padding: 10px 10px 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+    box-shadow: var(--shadow-3); display: flex; align-items: center; gap: 14px; max-width: min(92vw, 560px); white-space: pre-line;
+    animation: rise 0.2s ease-out;
+  }
+  .toast button { color: var(--accent-2); font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+  .toast button:hover { background: rgba(255,255,255,0.12); }
+  @keyframes rise { from { transform: translate(-50%, 10px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+  .tabbar { display: none; }
+
+  /* ================= mobile ================= */
+  @media (max-width: 1000px) {
+    html, body { overflow-x: hidden; }
+    body { overflow-y: auto; }
+    .app, .app.tracker { display: block; height: auto; min-height: 100vh; }
+    .nav { display: none; }
+    .app.nav-open .nav { display: flex; position: fixed; inset: 0 0 calc(60px + var(--safe-b)) 0; z-index: 35; }
+    .list-pane { border-right: 0; min-height: 100vh; padding-bottom: calc(64px + var(--safe-b)); }
+    .list-head { position: sticky; top: 0; z-index: 5; background: var(--pane); }
+    .rows { overflow: visible; }
+    .list-foot .hint { display: none; }
+    .row { padding: 12px 14px; }
+    .detail {
+      position: fixed; inset: 0; z-index: 30; background: var(--bg); transform: translateX(100%); transition: transform 0.25s cubic-bezier(.2,.8,.2,1);
+      display: flex; flex-direction: column;
+    }
+    .detail.open { transform: translateX(0); }
+    .d-head { padding: 12px 14px 12px; flex-wrap: wrap; position: relative; }
+    .d-back { display: inline-flex; align-items: center; gap: 2px; color: var(--accent); font-weight: 500; font-size: 15px; width: 100%; height: 32px; margin-bottom: 4px; }
+    .d-back svg.i { width: 20px; height: 20px; }
+    .d-mono { width: 40px; height: 40px; }
+    .d-head h2 { font-size: 19px; }
+    .d-actions { display: none; }
+    .d-body { padding: 16px 14px calc(90px + var(--safe-b)); }
+    .m-actions {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; background: var(--pane); border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-b)); display: flex; gap: 10px;
+    }
+    .m-actions .btn { flex: 1; min-width: 0; padding: 0 6px; height: 46px; font-size: 15px; justify-content: center; }
+    .m-actions .btn kbd { display: none; }
+    .tracker { padding: 16px 14px calc(80px + var(--safe-b)); }
+    .pop { position: fixed; left: 0; right: 0; bottom: 0; width: auto; border-radius: 16px 16px 0 0; max-height: 80vh; box-shadow: var(--shadow-3); padding-bottom: var(--safe-b); }
+    .scrim { background: var(--scrim); }
+    .tabbar {
+      display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+      background: var(--pane); border-top: 1px solid var(--border); padding: 6px 0 calc(6px + var(--safe-b));
+    }
+    .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; color: var(--text-3); font-size: 10.5px; font-weight: 500; position: relative; }
+    .tab svg.i { width: 22px; height: 22px; }
+    .tab.active { color: var(--accent); }
+    .tab .bdg { position: absolute; top: -2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; }
+    .tab .bdg:empty { display: none; }
+  }
+  @media (min-width: 1001px) { .m-actions { display: none; } .d-back { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16v9h-4.5a3.5 3.5 0 0 1-7 0H4z M4 14v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.5l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v4h4M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18" cy="12" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4.4l2.2-2.2a4.5 4.5 0 0 0-6.4-6.4L11 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10a4.5 4.5 0 0 0-6.4-.4L5.4 11.8a4.5 4.5 0 0 0 6.4 6.4L13 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h9a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.6 4 5.4 4 8.5s-1.4 5.9-4 8.5c-2.6-2.6-4-5.4-4-8.5s1.4-5.9 4-8.5z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.2 21.5 20H2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="app" id="app">
+  <!-- ===== nav ===== -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">JA</div>
+      <div><div class="brand-name">Job Apply Review</div><div class="brand-sub">Local pipeline</div></div>
+    </div>
+    <div class="nav-h">Pipeline</div>
+    <div id="tabs">
+      <button class="nav-item active" data-tab="pending" data-tip="Jobs waiting on you: approve, reject, or ask Claude to gap-review the keyword-matched ones first.">
+        <svg class="i"><use href="#i-inbox"/></svg><span class="lbl">Review</span><span class="cnt num" id="count-pending">0</span>
+      </button>
+      <button class="nav-item" data-tab="approved" data-tip="Jobs you've approved and are ready to apply to. Nothing is submitted until you paste an apply prompt for a specific job.">
+        <svg class="i"><use href="#i-check-c"/></svg><span class="lbl">Approved</span><span class="cnt num" id="count-approved">0</span>
+      </button>
+      <button class="nav-item" data-tab="rejected" data-tip="Jobs you've passed on. You can move any of them back to Review if you change your mind.">
+        <svg class="i"><use href="#i-x-c"/></svg><span class="lbl">Rejected</span><span class="cnt num" id="count-rejected">0</span>
+      </button>
+      <button class="nav-item" data-tab="tracker" data-tip="Every application you've marked as applied, saved to your Excel tracker.">
+        <svg class="i"><use href="#i-doc"/></svg><span class="lbl">Applied log</span><span class="cnt num" id="count-applied">0</span>
+      </button>
+    </div>
+    <div class="nav-h">Find jobs<span class="tag tag-auto" style="margin-left:6px">Auto</span></div>
+    <div class="nav-group" id="autoActions"></div>
+    <div id="pullProgress" hidden></div>
+    <button id="lastPull" type="button" hidden onclick="openPullSummary()" aria-label="Show the summary of the last pull"></button>
+
+    <div class="nav-h">Find more with Claude<span class="tag tag-prompt" style="margin-left:6px">Copy prompt</span></div>
+    <div class="nav-group">
+      <button class="nav-item browse" onclick="askCareerSites()"
+        data-tip="For Microsoft, Google, Meta and other specific companies with no public jobs API (Apple has its own Pull Apple jobs button). Copies a prompt - paste it into Claude Code and Claude reads their careers pages read-only in your Chrome. Just their own websites, no account involved, no risk.">
+        <svg class="i"><use href="#i-globe"/></svg>
+        <span class="lbl">Browse company career sites</span>
+      </button>
+      <button class="nav-item browse-warn" id="jbBtn" onclick="askJobBoardsWarning()"
+        data-tip="Indeed and Glassdoor block plain automated requests, so this needs Claude driving your real, logged-in Chrome. Warns you every time first - a small account-flagging risk, meant for an occasional search, never a routine.">
+        <svg class="i"><use href="#i-warn"/></svg>
+        <span class="lbl" id="jbLabel">Search Indeed / Glassdoor</span>
+        <span class="tag tag-warn">Warns first</span>
+      </button>
+    </div>
+
+    <div class="nav-h" id="reviewApplyHeader" hidden>Review &amp; apply</div>
+    <div class="nav-group" id="reviewApplyActions"></div>
+
+    <div class="nav-h">Danger zone</div>
+    <div class="nav-group" id="dangerActions"></div>
+
+    <div class="nav-foot">
+      <a href="/setup" data-tip="Your resume content, contact details, and search preferences - what Claude uses to gap-review and tailor applications.">Edit profile &amp; resume</a>
+      <a href="#" onclick="openExtensionGuide();return false;" data-tip="A Chrome extension that fills approved jobs' application forms for you (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Rippling, Workday) - never touches Submit.">Set up autofill extension</a>
+      <a href="#" id="profileLink" onclick="openProfiles();return false;" data-tip="Keep more than one profile - e.g. one per kind of role, or one for a friend - and switch between them. Each has its own resume, search settings, jobs and files in its own folder under profiles/, the one folder never to share.">Add a profile</a>
+      <button type="button" class="prof-btn" id="profileNote" hidden onclick="openProfiles()"></button>
+    </div>
+  </nav>
+
+  <!-- ===== list ===== -->
+  <section class="list-pane">
+    <div class="list-head">
+      <div class="list-title"><h1 id="viewTitle">Review</h1><div class="right"><select class="sort-sel" id="sortSel" aria-label="Sort jobs" title="Sort jobs">
+            <option value="match-desc">Best match first</option>
+            <option value="match-asc">Lowest match first</option>
+            <option value="newest">Newest first</option>
+            <option value="company">Company A–Z</option>
+          </select><span class="sub num" id="viewSummary"></span><button class="tbtn" id="clearSectionBtn" title="Delete every job in this section"><svg><use href="#i-trash"/></svg>Clear</button></div></div>
+      <div class="toolbar">
+        <label class="search" id="searchBox">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input id="filterInput" placeholder="Search title, company, location…" autocomplete="off">
+          <button class="clear" id="clearSearch" aria-label="Clear search"><svg class="i" style="width:14px;height:14px"><use href="#i-x"/></svg></button>
+        </label>
+        <div class="menu-wrap">
+          <button class="fbtn" id="companyBtn"><svg class="i"><use href="#i-filter"/></svg>Companies<span class="n" id="companyN" hidden></span></button>
+          <div class="pop" id="companyPop"></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="skillBtn"><svg class="i"><use href="#i-tag"/></svg>Skills<span class="n" id="skillN" hidden></span></button>
+          <div class="pop" id="skillPop"></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="locBtn"><svg class="i"><use href="#i-pin"/></svg>Location<span class="n" id="locN" hidden></span></button>
+          <div class="pop" id="locPop"></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="sectorBtn"><svg class="i"><use href="#i-tag"/></svg>Sector<span class="n" id="sectorN" hidden></span></button>
+          <div class="pop" id="sectorPop"></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="srcBtn"><svg class="i"><use href="#i-filter"/></svg>Source<span class="n" id="srcN" hidden></span></button>
+          <div class="pop" id="srcPop"></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="salBtn"><svg class="i"><use href="#i-cash"/></svg>Salary<span class="n" id="salN" hidden></span></button>
+          <div class="pop" id="salPop" style="padding:12px;gap:10px;min-width:250px">
+            <div class="pop-h" style="padding:0 0 8px"><h4>Yearly salary range</h4></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="salMin" type="number" min="0" step="5000" placeholder="Min (e.g. 120000)" style="width:50%">
+              <span>–</span>
+              <input id="salMax" type="number" min="0" step="5000" placeholder="Max" style="width:50%">
+            </div>
+            <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="salOnly"> Only jobs that list a salary</label>
+            <div style="font-size:12px;opacity:.7">Jobs with no listed salary stay visible unless this is ticked. Hourly rates count as yearly (×2080); currency isn't converted.</div>
+            <button class="tbtn" id="salClear" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="menu-wrap">
+          <button class="fbtn" id="foundBtn"><svg class="i"><use href="#i-cal"/></svg>Date found<span class="n" id="foundN" hidden></span></button>
+          <div class="pop" id="foundPop"></div>
+        </div>
+      </div>
+      <div class="active-filters" id="activeFilters" hidden></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="list-foot"><span id="listFoot"></span><span class="hint"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>A</kbd> approve · <kbd>R</kbd> reject · <kbd>O</kbd> open</span></div>
+  </section>
+
+  <!-- ===== detail / tracker ===== -->
+  <section class="detail" id="detail"></section>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tab active" data-tab="pending"><svg class="i"><use href="#i-inbox"/></svg>Review<span class="bdg" id="bdg-pending"></span></button>
+  <button class="tab" data-tab="approved"><svg class="i"><use href="#i-check-c"/></svg>Approved<span class="bdg" id="bdg-approved"></span></button>
+  <button class="tab" data-tab="rejected"><svg class="i"><use href="#i-x-c"/></svg>Rejected</button>
+  <button class="tab" data-tab="tracker"><svg class="i"><use href="#i-doc"/></svg>Log</button>
+  <button class="tab" id="moreTab" type="button" aria-expanded="false" aria-controls="app"><svg class="i"><use href="#i-more"/></svg>More</button>
+</nav>
+
+<dialog id="clearDialog">
+  <form method="dialog" class="dlg" id="clearForm" onsubmit="if (event.submitter && event.submitter.value === 'ok' && event.submitter.disabled) event.preventDefault();">
+    <h3 id="clearTitle"></h3>
+    <div class="warn">This cannot be undone. The jobs are deleted from the queue for good.</div>
+    <p id="clearText"></p>
+    <label class="opt"><input type="checkbox" id="clearSkip" checked><span>Don't pull these postings again<span class="sub">Recorded in skipped.json so the next pull skips them. Untick if you want them to come back on a future pull.</span></span></label>
+    <label class="opt" id="clearAckWrap"><input type="checkbox" id="clearAck"><span>I understand these jobs will be gone for good</span></label>
+    <div id="clearTypeWrap" hidden>
+      <label for="clearType" style="font-size:13px;color:var(--text-2)">Type <b>CLEAR</b> to confirm</label>
+      <input class="confirm-in" id="clearType" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-danger" value="ok" type="submit" id="clearOk" disabled>Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="appleDialog">
+  <form method="dialog" class="dlg">
+    <h3>Pull Apple jobs</h3>
+    <p>Reads Apple's own careers site, jobs.apple.com, directly - no login, no account touched. Apple marks its remote (home office) roles itself, so those are read first. Usually done in 1 to 3 minutes.</p>
+    <label class="opt"><input type="checkbox" id="appleRemoteOnly" checked><span>Remote only for this pull<span class="sub">Unchecked also keeps hybrid and on-site Apple jobs within your commute distance.</span></span></label>
+    <p class="prefs-line">Saved preference: <span id="applePrefs">loading…</span> · <a href="/setup#s-search">change</a></p>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-primary" value="ok" type="submit">Pull Apple jobs</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="careerSitesDialog">
+  <form method="dialog" class="dlg">
+    <h3>Browse company career sites</h3>
+    <p>Copies a prompt for Claude Code. Claude reads the companies' own careers pages in your Chrome, read-only - no account involved, nothing submitted.</p>
+    <div class="work-types" role="radiogroup" aria-label="Which kinds of roles to look for">
+      <label class="opt"><input type="radio" name="csWork" value="remote"><span>Remote only</span></label>
+      <label class="opt"><input type="radio" name="csWork" value="hybrid"><span>Hybrid only<span class="sub">Near your saved home location.</span></span></label>
+      <label class="opt"><input type="radio" name="csWork" value="onsite"><span>On-site only<span class="sub">Near your saved home location.</span></span></label>
+      <label class="opt"><input type="radio" name="csWork" value="all"><span>All three<span class="sub">Remote anywhere in your countries, plus hybrid and on-site near you.</span></span></label>
+    </div>
+    <p class="prefs-line">Saved preference: <span id="csPrefs">loading…</span> · <a href="/setup#s-search">change</a></p>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-primary" value="ok" type="submit">Copy the prompt</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="jobBoardsDialog">
+  <form method="dialog" class="dlg">
+    <h3 id="jbTitle">Search Indeed &amp; Glassdoor?</h3>
+    <div class="warn">Small risk: this browses using your real logged-in session on each site. Heavy or repeated automated browsing is what gets accounts flagged, not an occasional search like this one.</div>
+    <p>Claude reads job listings read-only in your Chrome - no new logins, no Easy Apply, no connection requests or messages, nothing submitted. Meant for an occasional one-off search when you ask for it, never on a schedule.</p>
+    <div class="work-types" role="radiogroup" aria-label="Which kinds of roles to look for">
+      <label class="opt"><input type="radio" name="jbWork" value="remote"><span>Remote only</span></label>
+      <label class="opt"><input type="radio" name="jbWork" value="hybrid"><span>Hybrid only<span class="sub">Near your saved home location.</span></span></label>
+      <label class="opt"><input type="radio" name="jbWork" value="onsite"><span>On-site only<span class="sub">Near your saved home location.</span></span></label>
+      <label class="opt"><input type="radio" name="jbWork" value="all"><span>All three</span></label>
+    </div>
+    <p class="prefs-line">Saved preference: <span id="jbPrefs">loading…</span> · <a href="/setup#s-search">change</a></p>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-primary" value="ok" type="submit" style="background:var(--amber);color:#fff">I understand, copy the prompt</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pullDialog" class="dlg-wide">
+  <form method="dialog" class="dlg">
+    <h3>Pull new postings</h3>
+    <p>Reads public job sources. No login. Everything takes one to three minutes; a few sources are quicker. You can keep working while it runs.</p>
+    <div class="src-pick">
+      <div class="src-head">
+        <span>Where to look</span>
+        <span class="src-actions"><button type="button" id="srcAll">Select all</button><button type="button" id="srcNone">Clear</button></span>
+      </div>
+      <div class="src-groups" id="srcGroups">Loading…</div>
+      <p class="src-sum" id="srcSummary"></p>
+    </div>
+    <label class="opt"><input type="checkbox" id="pullRemoteOnly" checked><span>Remote only for this pull<span class="sub">Unchecked also keeps hybrid and on-site postings within your commute distance.</span></span></label>
+    <p class="prefs-line">Saved preference: <span id="pullPrefs">loading…</span> · <a href="/setup#s-search">change</a></p>
+    <div class="grouped-opts">
+      <button class="opt-card" value="normal" type="submit">
+        <b>Normal pull</b>
+        <span>Only postings you have never seen. Anything you cleared, rejected or applied to stays away.</span>
+      </button>
+      <button class="opt-card" value="fresh" type="submit">
+        <b>Fresh pull</b>
+        <span id="pullFreshHint">Also brings back postings you cleared or rejected, if they are still open. Applied jobs never come back.</span>
+      </button>
+    </div>
+    <div class="btns"><button class="btn btn-ghost" value="cancel" type="submit">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="pullSummaryDialog" class="dlg-wide">
+  <form method="dialog" class="dlg">
+    <h3 id="pullSummaryTitle">Last pull</h3>
+    <div id="pullSummaryBody"></div>
+    <div class="btns"><button class="btn btn-primary" value="ok" type="submit">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="linkedinDialog">
+  <form method="dialog" class="dlg">
+    <h3>Search LinkedIn</h3>
+    <p>Reads LinkedIn's own public job search page directly. No login used, no account touched. Usually done in 1 to 3 minutes.</p>
+    <label class="opt"><input type="checkbox" id="liRemoteOnly" checked><span>Remote only for this search<span class="sub">Unchecked also searches hybrid and on-site postings within your commute distance.</span></span></label>
+    <p class="prefs-line">Saved preference: <span id="liPrefs">loading…</span> · <a href="/setup#s-search">change</a></p>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-primary" value="ok" type="submit">Search</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="extensionGuideDialog" class="dlg-wide">
+  <form method="dialog" class="dlg">
+    <h3>Set up the autofill extension</h3>
+    <p>A Chrome extension that fills your name, email, phone and resume into a job's application form on Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Rippling or Workday - once you've approved that job here. It never touches Submit; you always do that yourself.</p>
+
+    <div class="guide-sub">One-time install</div>
+    <ol class="guide-steps">
+      <li><div class="step-body">
+        <p>Open a new Chrome tab and go to <code>chrome://extensions</code>.</p>
+        <div class="guide-copy-row"><code>chrome://extensions</code><button type="button" class="btn btn-ghost" onclick="copyPlain('chrome://extensions', 'Address copied.')">Copy</button></div>
+      </div></li>
+      <li><div class="step-body"><p>Turn on <b>Developer mode</b> (top-right toggle).</p></div></li>
+      <li><div class="step-body"><p>Click <b>Load unpacked</b>.</p></div></li>
+      <li><div class="step-body">
+        <p>Select this folder:</p>
+        <div class="guide-copy-row"><code id="extPathCode">loading…</code><button type="button" class="btn btn-ghost" onclick="copyPlain($('extPathCode').textContent, 'Path copied.')">Copy</button></div>
+      </div></li>
+      <li><div class="step-body"><p>Optional: pin its icon to your toolbar (puzzle-piece icon in Chrome's toolbar → pin).</p></div></li>
+    </ol>
+
+    <div class="guide-sub">Using it per job</div>
+    <ol class="guide-steps">
+      <li><div class="step-body"><p>Approve the job here in Review.</p></div></li>
+      <li><div class="step-body"><p>Open the job's real application page, click the extension's toolbar icon, then <b>Prepare application files</b> if it asks.</p></div></li>
+      <li><div class="step-body"><p>Click <b>Fill this page</b>. Review what it filled, answer anything it skipped (it never touches EEO/demographic questions), then submit the form yourself.</p></div></li>
+      <li><div class="step-body"><p>Nothing here can see that real Submit click - come back to this job and click <b>Mark as applied</b> so it moves to your Applied log.</p></div></li>
+    </ol>
+
+    <div class="btns"><button class="btn btn-primary" value="ok" type="submit">Got it</button></div>
+  </form>
+</dialog>
+
+<dialog id="markAppliedDialog">
+  <form method="dialog" class="dlg">
+    <h3>Mark as applied?</h3>
+    <p id="markAppliedText"></p>
+    <textarea id="markAppliedNotes" class="notes" style="margin-bottom:16px" placeholder="Notes for the tracker (optional) - e.g. which gap skills you added"></textarea>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel" type="submit">Cancel</button>
+      <button class="btn btn-approve" value="ok" type="submit">Mark as applied</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="blockDialog">
+  <form method="dialog" class="dlg">
+    <h3 id="blockTitle">Block company?</h3>
+    <p id="blockText"></p>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-danger" value="ok" id="blockOk">Block</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profileDialog" class="dlg-wide">
+  <form method="dialog" class="dlg">
+    <h3>Profiles</h3>
+    <p>Each profile has its own resume, search settings, jobs and files. Switching takes a few seconds while the dashboard reloads.</p>
+    <div class="prof-list" id="profList"></div>
+    <div class="prof-new">
+      <label for="profNewName">Add a profile</label>
+      <input class="confirm-in" id="profNewName" autocomplete="off" spellcheck="false" placeholder="e.g. ai-developer or alex">
+      <label class="opt"><input type="radio" name="profStart" value="copy" checked><span>Copy of <b id="profCopyName"></b><span class="sub">Same details, resume and search settings to start from, and the same Applied log, so a job you applied to from one never shows up in the other. Starts with no jobs. Good for a second kind of role.</span></span></label>
+      <label class="opt"><input type="radio" name="profStart" value="empty"><span>Empty<span class="sub">For someone else, like a friend. You fill in the setup page next.</span></span></label>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel">Close</button>
+      <button class="btn btn-primary" type="button" id="profCreate">Add and switch</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profRenameDialog">
+  <form method="dialog" class="dlg">
+    <h3 id="profRenTitle"></h3>
+    <p id="profRenText"></p>
+    <label for="profRenName" style="font-size:13px;color:var(--text-2)">New name</label>
+    <input class="confirm-in" id="profRenName" autocomplete="off" spellcheck="false">
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-primary" value="ok" id="profRenOk">Rename</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profDeleteDialog">
+  <form method="dialog" class="dlg" onsubmit="if (event.submitter && event.submitter.value === 'ok' && event.submitter.disabled) event.preventDefault();">
+    <h3 id="profDelTitle"></h3>
+    <p id="profDelText"></p>
+    <label for="profDelType" style="font-size:13px;color:var(--text-2)">Type <b id="profDelName"></b> to confirm</label>
+    <input class="confirm-in" id="profDelType" autocomplete="off" spellcheck="false">
+    <div class="btns">
+      <button class="btn btn-ghost" value="cancel">Cancel</button>
+      <button class="btn btn-danger" value="ok" id="profDelOk" disabled>Delete profile</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+/* ---------------- state ---------------- */
+let queue = [], tracker = [];
+let activeTab = "pending";
+let selectedId = null;
+let filterText = "";
+// List order (the Sort menu), remembered per browser. Jobs without a match score go last either way.
+let sortMode = "match-desc";
+try { sortMode = localStorage.getItem("sortMode") || "match-desc"; } catch (e) {}
+const matchOf = (j) => (j.match && j.match.total) ? j.match.score : null;
+const byMatch = (dir) => (a, b) => {
+  const ma = matchOf(a), mb = matchOf(b);
+  if (ma === null || mb === null) return (ma === null) - (mb === null);
+  return dir * (ma - mb) || (b.score || 0) - (a.score || 0) || a.company.localeCompare(b.company);
+};
+const whenOf = (j) => {  // the pull's time when known: its "pull:<when>|kind" tag, else the day
+  const pull = (j.found_tags || []).find(t => t.startsWith("pull:"));
+  return pull ? pull.slice(5).split("|")[0] : String(j.discovered_at || j.reviewed_at || "");
+};
+const SORTS = {
+  "match-desc": byMatch(-1),
+  "match-asc": byMatch(1),
+  "newest": (a, b) => whenOf(b).localeCompare(whenOf(a)) || byMatch(-1)(a, b),
+  "company": (a, b) => a.company.localeCompare(b.company) || byMatch(-1)(a, b),
+};
+let selectedCompanies = new Set();
+let selectedSkills = new Set();
+let skillMode = "any";   // "any" = job mentions at least one selected skill, "all" = mentions every one
+let hiddenCompanies = new Set();
+try { hiddenCompanies = new Set(JSON.parse(localStorage.getItem("hiddenCompanies") || "[]")); } catch (e) {}
+function persistHidden() { try { localStorage.setItem("hiddenCompanies", JSON.stringify([...hiddenCompanies])); } catch (e) {} }
+// Location and Sector filters. Tags come from /api/queue (webapp/locations.py, webapp/sectors.py).
+// Ticked items show jobs carrying any of them; hidden items (remembered) drop jobs carrying them.
+const FACETS = {
+  loc: { field: "location_tags", title: "Location", btn: "locBtn", pop: "locPop", n: "locN", search: "locSearch",
+         find: "Find a state or country", storage: "hiddenLocations", chip: "loc", foot: "Shows jobs matching any ticked item" },
+  sector: { field: "sector_tags", title: "Sectors", btn: "sectorBtn", pop: "sectorPop", n: "sectorN", search: "sectorSearch",
+         find: "Find a sector", storage: "hiddenSectors", chip: "sector", foot: "Guessed from the company and posting intro" },
+  src: { field: "source_tags", title: "Sources", btn: "srcBtn", pop: "srcPop", n: "srcN", search: "srcSearch",
+         find: "Find a site or board", storage: "hiddenSources", chip: "src", foot: "Where each job was found, and by whom" },
+  found: { field: "found_tags", title: "Date found", btn: "foundBtn", pop: "foundPop", n: "foundN", search: "foundSearch",
+         find: "Find a day or pull", storage: "hiddenFound", chip: "found", foot: "When each job was pulled, and how" },
+};
+for (const f of Object.values(FACETS)) {
+  f.sel = new Set(); f.query = ""; f.hidden = new Set();
+  try { f.hidden = new Set(JSON.parse(localStorage.getItem(f.storage) || "[]")); } catch (e) {}
+}
+function persistFacet(f) { try { localStorage.setItem(f.storage, JSON.stringify([...f.hidden])); } catch (e) {} }
+const LOC_GROUPS = [["work", "Work type"], ["near", "Distance from home"], ["state", "US state"], ["country", "Country"]];
+const FOUND_GROUPS = [["day", "Day found"], ["pull", "Pull"]];
+function dayLabel(iso) {
+  const d = new Date(iso + "T00:00"), today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((today - d) / 86400000);
+  return diff === 0 ? "Today" : diff === 1 ? "Yesterday"
+    : d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+const SRC_GROUPS = [["by", "Found by"], ["jobsite", "Job sites"], ["board", "Company job boards"], ["feed", "Remote job feeds"]];
+const WORK_ORDER = ["Remote", "Hybrid", "On-site", "Not stated"];
+function facetLabel(t) {
+  const i = t.indexOf(":");
+  if (i < 0) return t;
+  const kind = t.slice(0, i), v = t.slice(i + 1);
+  if (kind === "near") return v.endsWith("km") ? `Within ${parseInt(v)} km of home` : `Within ${v} mi of home`;
+  if (kind === "day") return dayLabel(v);
+  if (kind === "pull") { const [when, how] = v.split("|"); return `${dayLabel(when.slice(0, 10))} ${when.slice(11)} · ${how || "Pull"}`; }
+  return v;
+}
+const TITLES = { pending: "Review", approved: "Approved", rejected: "Rejected", tracker: "Applied log" };
+let SKILL_ORDER = [];
+fetch("/api/skills").then(r => r.json()).then(list => { SKILL_ORDER = list; }).catch(() => {});
+loadProfile();  // "Profile: <name> · switch" at the bottom of the sidebar
+const STATE_TEXT = { unreviewed: "Auto-matched", reviewed: "Reviewed by Claude", approved: "Approved", rejected: "Rejected" };
+
+function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+const $ = (id) => document.getElementById(id);
+
+/* ---------------- helpers ---------------- */
+const HUES = [212, 262, 172, 22, 340, 200, 96, 288];
+function monoColor(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsl(${HUES[h % HUES.length]} 42% 48%)`; }
+function initials(name) {
+  const w = name.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).filter(Boolean);
+  return (w.length >= 2 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
+}
+// The posting's own words on where the work happens (scripts/workplace.py), when it isn't remote.
+const WP_LABEL = { hybrid: "Hybrid", onsite: "On-site", unstated: "Remote?" };
+function notRemote(j) { return !!(j.workplace && WP_LABEL[j.workplace.mode]); }
+function wpBadge(j) {
+  return notRemote(j) ? `<span class="wp-badge" title="${esc(j.workplace.evidence)}">${WP_LABEL[j.workplace.mode]}</span>` : "";
+}
+function wpNote(j) {
+  if (!notRemote(j)) return "";
+  if (j.workplace.mode === "unstated") return `<div class="wp-note">LinkedIn listed this under remote jobs, but the posting never says it's remote. Check before applying.</div>`;
+  return `<div class="wp-note">The posting says <b>${j.workplace.mode === "hybrid" ? "hybrid" : "on-site"}</b>: “${esc(j.workplace.evidence)}”</div>`;
+}
+/* ---------------- salary filter (browser-side; parsed once per job) ---------------- */
+const SAL = (() => { try { return JSON.parse(localStorage.getItem("salFilter") || "{}"); } catch (e) { return {}; } })();
+function salaryRange(j) {
+  if (j._sal !== undefined) return j._sal;
+  let r = null;
+  const t = String(j.salary || "").replace(/,/g, "");
+  const nums = [...t.matchAll(/(\d+(?:\.\d+)?)\s*([kKmM])?/g)].map(m => {
+    let v = parseFloat(m[1]); const u = (m[2] || "").toLowerCase();
+    if (u === "k") v *= 1000; else if (u === "m") v *= 1e6;
+    else if (v < 500 && /hour|\/hr|hourly/i.test(t)) v *= 2080;
+    return v;
+  }).filter(v => v >= 10000 && v < 5e6);
+  if (nums.length) r = [Math.min(...nums), Math.max(...nums)];
+  return (j._sal = r);
+}
+function salaryActive() { return !!(SAL.min || SAL.max || SAL.only); }
+function passesSalary(j) {
+  if (!salaryActive()) return true;
+  const r = salaryRange(j);
+  if (!r) return !SAL.only;
+  return (!SAL.min || r[1] >= SAL.min) && (!SAL.max || r[0] <= SAL.max);
+}
+function stateOf(j) { return j.status === "approved" ? "approved" : j.status === "rejected" ? "rejected" : (j.needs_review ? "unreviewed" : "reviewed"); }
+/* ---- clearing filters ---- */
+// Everything that narrows the list right now except the remembered "hide" choices, which are
+// deliberate "never show me this" and are only brought back by "Show them".
+function activeFilterCount() {
+  return selectedCompanies.size + selectedSkills.size + (filterText.trim() ? 1 : 0) + (salaryActive() ? 1 : 0)
+    + Object.values(FACETS).reduce((n, f) => n + f.sel.size, 0);
+}
+function hidesJob(j, f) { return f.hidden.size && (j[f.field] || []).some(t => f.hidden.has(t)); }
+// How many jobs in `all` are kept off the list by saved hide choices.
+function hiddenByChoice(all) {
+  return all.filter(j => hiddenCompanies.has(j.company) || Object.values(FACETS).some(f => hidesJob(j, f))).length;
+}
+function saveSalary() { try { localStorage.setItem("salFilter", JSON.stringify(SAL)); } catch (e) {} }
+function clearAllFilters() {
+  selectedCompanies.clear(); selectedSkills.clear();
+  filterText = ""; $("filterInput").value = "";
+  for (const f of Object.values(FACETS)) f.sel.clear();
+  SAL.min = SAL.max = 0; SAL.only = false; salSync(); saveSalary();
+  afterFilterChange();
+}
+// Brings back what the saved "hide" choices keep off this tab's list (only the filters involved).
+function showHiddenInTab() {
+  const all = inTab();
+  if (all.some(j => hiddenCompanies.has(j.company))) { hiddenCompanies.clear(); persistHidden(); }
+  for (const f of Object.values(FACETS)) if (all.some(j => hidesJob(j, f))) { f.hidden.clear(); persistFacet(f); }
+  afterFilterChange();
+}
+function salaryChipText() {
+  const k = (n) => n >= 1000 ? `$${Math.round(n / 1000)}k` : `$${n}`;
+  const range = SAL.min && SAL.max ? `${k(SAL.min)}-${k(SAL.max)}` : SAL.min ? `${k(SAL.min)}+` : SAL.max ? `up to ${k(SAL.max)}` : "";
+  return range ? (SAL.only ? range + ", listed only" : range) : "Salary listed";
+}
+function passesFilter(j) {
+  if (hiddenCompanies.has(j.company)) return false;
+  if (!passesSalary(j)) return false;
+  if (selectedCompanies.size && !selectedCompanies.has(j.company)) return false;
+  if (selectedSkills.size) {
+    const tags = new Set(j.skill_tags || []);
+    const hits = [...selectedSkills].filter(s => tags.has(s)).length;
+    if (skillMode === "all" ? hits < selectedSkills.size : hits === 0) return false;
+  }
+  for (const f of Object.values(FACETS)) {
+    const tags = j[f.field] || [];
+    if (f.hidden.size && tags.some(t => f.hidden.has(t))) return false;
+    if (f.sel.size && !tags.some(t => f.sel.has(t))) return false;
+  }
+  if (!filterText) return true;
+  const hay = `${j.company} ${j.title} ${j.location || ""} ${(j.matched_skills || []).join(" ")} ${(j.sector_tags || []).join(" ")}`.toLowerCase();
+  return filterText.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+function inTab() { return queue.filter(j => j.status === activeTab); }
+function visible() {
+  const items = inTab().filter(passesFilter);
+  items.sort(SORTS[sortMode] || SORTS["match-desc"]);
+  return items;
+}
+function jobById(id) { return queue.find(j => j.id === id); }
+
+/* ---------------- toast with undo ---------------- */
+let toastTimer = null;
+function toast(msg, opts = {}) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+  el.innerHTML = `<span>${esc(msg)}</span>${opts.undo ? `<button><svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-undo"/></svg> Undo</button>` : ""}`;
+  if (opts.undo) el.querySelector("button").onclick = () => { el.remove(); opts.undo(); };
+  document.body.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.remove(), opts.ms || (opts.undo ? 6000 : 3200));
+}
+
+/* ---------------- data ---------------- */
+let queueLoaded = false;  // until the first /api/queue answers, the list says "Loading", not "Nothing to review"
+let loadError = "";  // why the last loadAll() failed; "" when it worked
+async function loadAll(keepSelection = true) {
+  const queueReq = api("/api/queue");
+  const trackerReq = api("/api/tracker");
+  queueReq.catch(() => {}); trackerReq.catch(() => {});  // failures are reported below
+  if (!queueLoaded) {
+    // The Applied log is quick: show it (and everything else we have) while the job list loads.
+    try { const t = await trackerReq; if (Array.isArray(t)) { tracker = t; renderAll(); } } catch (e) { /* shown once the queue arrives */ }
+  }
+  // Never assign a non-array: on an error keep what we had and say so.
+  const [q, t] = await Promise.allSettled([queueReq, trackerReq]);
+  loadError = "";
+  if (q.status === "fulfilled" && Array.isArray(q.value)) { queue = q.value; queueLoaded = true; }
+  else loadError = q.status === "rejected" ? q.reason.message : "The dashboard sent a job list this page can't read.";
+  if (t.status === "fulfilled" && Array.isArray(t.value)) tracker = t.value;
+  else if (!loadError) loadError = t.status === "rejected" ? t.reason.message : "The dashboard sent an Applied log this page can't read.";
+  if (queueLoaded && (!keepSelection || !visible().some(j => j.id === selectedId))) selectedId = (visible()[0] || {}).id || null;
+  renderAll();
+  if (loadError && visible().length) toast("Couldn't refresh your jobs: " + loadError, { ms: 7000 });
+}
+
+/* ---------------- render ---------------- */
+function renderAll() {
+  const counts = { pending: 0, approved: 0, rejected: 0 };
+  queue.forEach(j => { if (counts[j.status] !== undefined) counts[j.status]++; });
+  $("count-pending").textContent = queueLoaded ? counts.pending : "…";
+  $("count-approved").textContent = queueLoaded ? counts.approved : "…";
+  $("count-rejected").textContent = queueLoaded ? counts.rejected : "…";
+  $("count-applied").textContent = tracker.length;
+  $("bdg-pending").textContent = counts.pending || "";
+  $("bdg-approved").textContent = counts.approved || "";
+  document.querySelectorAll("[data-tab]").forEach(t => t.classList.toggle("active", t.dataset.tab === activeTab));
+  $("app").classList.toggle("tracker", activeTab === "tracker");
+  $("viewTitle").textContent = TITLES[activeTab];
+  renderActions();
+  if (activeTab === "tracker") { renderTracker(); return; }
+  renderList();
+  renderCompanyPop();
+  renderSkillPop();
+  renderFacetPop("loc");
+  renderFacetPop("sector");
+  renderFacetPop("src");
+  renderFacetPop("found");
+  renderDetail();
+}
+
+let discovering = false;
+let discoverStartedAt = null;  // ms since epoch; from this page's click, or the server's started_at after a reload
+function parseServerTime(t) {  // "YYYY-MM-DD HH:MM"
+  const ms = Date.parse(String(t || "").replace(" ", "T"));
+  return Number.isNaN(ms) ? null : Math.min(ms, Date.now());
+}
+function elapsedText() {
+  if (!discoverStartedAt) return "";
+  const mins = Math.floor((Date.now() - discoverStartedAt) / 60000);
+  return mins < 1 ? "under 1 min" : `${mins} min`;
+}
+function renderActions() {
+  const approved = queue.filter(j => j.status === "approved").length;
+  const unreviewed = queue.filter(j => j.status === "pending" && j.needs_review).length;
+
+  $("autoActions").innerHTML = `
+    <button class="nav-item act" onclick="askPull()" ${discovering ? "disabled" : ""}
+      data-tip="Reads company job boards and job feeds directly - no login, nothing touches any account. Pick the sources in the next step.">
+      <svg class="i"><use href="#i-dl"/></svg><span class="lbl">${discovering && discoverLabel === "postings" ? "Pulling postings…" : "Pull new postings"}</span>
+    </button>
+    <button class="nav-item act" onclick="askLinkedInPull()" ${discovering ? "disabled" : ""}
+      data-tip="LinkedIn's own public job search page - no login used, no account touched. Usually done in 1 to 3 minutes.">
+      <svg class="i"><use href="#i-link"/></svg><span class="lbl">${discovering && discoverLabel === "linkedin" ? "Pulling LinkedIn…" : "Search LinkedIn"}</span>
+    </button>
+    <button class="nav-item act" onclick="askApplePull()" ${discovering ? "disabled" : ""}
+      data-tip="Apple's own careers site, jobs.apple.com, read directly - no login, no account. Apple marks remote roles itself, so those come first. Usually done in 1 to 3 minutes.">
+      <svg class="i"><use href="#i-globe"/></svg><span class="lbl">${discovering && discoverLabel === "apple" ? "Pulling Apple…" : "Pull Apple jobs"}</span>
+    </button>`;
+
+  const pp = $("pullProgress");
+  if (discovering) {
+    const p = discoverProgress;
+    const pct = p ? p.pct : 0;
+    const phase = p ? p.phase : "Starting…";
+    const note = p && p.note ? p.note : "";
+    pp.hidden = false;
+    pp.innerHTML = `
+      <div class="pp-top"><span class="pp-phase">${esc(phase)}</span><span class="pp-pct">${pct}%${discoverStartedAt ? ` · ${elapsedText()}` : ""}</span></div>
+      <div class="pp-bar"><div class="pp-fill" style="width:${pct}%"></div></div>
+      ${note ? `<div class="pp-note">${esc(note)}</div>` : ""}`;
+  } else {
+    pp.hidden = true;
+    pp.innerHTML = "";
+  }
+
+  $("reviewApplyHeader").hidden = !(unreviewed || approved);
+  $("reviewApplyActions").innerHTML = `
+    ${unreviewed ? `<button class="nav-item act" onclick="copyReviewPrompt()"
+        data-tip="Copies a prompt asking Claude to open each keyword-matched posting, check it's a genuine fit, and fill in what matches your resume and what's missing.">
+        <svg class="i"><use href="#i-copy"/></svg><span class="lbl">Review prompt for Claude</span><span class="cnt num">${unreviewed}</span>
+      </button>` : ""}
+    ${approved ? `<button class="nav-item act" onclick="copyApplyPrompt(null)"
+        data-tip="Copies a prompt asking Claude to fill out (never submit) the application for every job you've approved, and show you each one before anything is sent.">
+        <svg class="i"><use href="#i-copy"/></svg><span class="lbl">Apply prompt, all approved</span><span class="cnt num">${approved}</span>
+      </button>` : ""}`;
+
+  $("dangerActions").innerHTML = `
+    <button class="nav-item danger" onclick="askClear('all')" ${queue.length ? "" : "disabled"}
+      data-tip="Permanently deletes every job in Review, Approved and Rejected. Cannot be undone. Your Applied log and profile are never touched.">
+      <svg class="i"><use href="#i-trash"/></svg><span class="lbl">Clear everything</span><span class="cnt num">${queue.length}</span>
+    </button>`;
+}
+
+function noMatchHtml(all) {
+  const hiddenN = hiddenByChoice(all);
+  return "No jobs match these filters." +
+    (activeFilterCount() > 0 ? `<br><br><button class="btn btn-primary" onclick="clearAllFilters()">Clear filters</button>` : "") +
+    (hiddenN ? `<br><br>${hiddenN} hidden by your saved 'hide' choices - <a href="#" onclick="showHiddenInTab(); return false;">Show them</a>` : "");
+}
+function renderList() {
+  const all = inTab(), items = visible();
+  const unreviewed = all.filter(j => j.needs_review).length;
+  $("viewSummary").textContent = items.length === all.length ? `${all.length}` : `${items.length} of ${all.length}`;
+  $("listFoot").textContent = `${items.length} shown`;
+  $("searchBox").classList.toggle("has", !!filterText);
+  const csb = $("clearSectionBtn");
+  csb.hidden = !all.length;
+  csb.onclick = () => askClear(activeTab);
+
+  const af = $("activeFilters");
+  const chips = [...selectedCompanies].map(c => `<span class="chip">${esc(c)}<button data-c="${esc(c)}" data-k="sel" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>`)
+    .concat([...hiddenCompanies].filter(c => all.some(j => j.company === c)).map(c => `<span class="chip hid">${esc(c)}<button data-c="${esc(c)}" data-k="hid" aria-label="Unhide"><svg><use href="#i-x"/></svg></button></span>`))
+    .concat([...selectedSkills].map(s => `<span class="chip skill">${esc(s)}<button data-c="${esc(s)}" data-k="skill" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>`));
+  if (salaryActive()) chips.push(`<span class="chip">${esc(salaryChipText())}<button data-k="sal" aria-label="Remove salary filter"><svg><use href="#i-x"/></svg></button></span>`);
+  if (selectedSkills.size > 1) chips.push(`<button class="chip mode" onclick="skillMode = skillMode === 'any' ? 'all' : 'any'; afterFilterChange()" title="Switch between matching any or all of the selected skills">${skillMode === "any" ? "any of these" : "all of these"}</button>`);
+  for (const [key, f] of Object.entries(FACETS)) {
+    chips.push(...[...f.sel].map(t => `<span class="chip ${f.chip}">${esc(facetLabel(t))}<button data-c="${esc(t)}" data-k="fsel" data-f="${key}" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>`));
+    chips.push(...[...f.hidden].filter(t => all.some(j => (j[f.field] || []).includes(t))).map(t => `<span class="chip hid">${esc(facetLabel(t))}<button data-c="${esc(t)}" data-k="fhid" data-f="${key}" aria-label="Unhide"><svg><use href="#i-x"/></svg></button></span>`));
+  }
+  if (activeFilterCount() > 0) chips.push(`<button class="chip mode" onclick="clearAllFilters()" title="Remove every filter above (your saved hide choices stay)">Clear filters</button>`);
+  af.hidden = !chips.length;
+  af.innerHTML = chips.join("");
+  af.querySelectorAll("button[data-k]").forEach(b => b.onclick = () => {
+    if (b.dataset.k === "sel") selectedCompanies.delete(b.dataset.c);
+    else if (b.dataset.k === "skill") selectedSkills.delete(b.dataset.c);
+    else if (b.dataset.k === "sal") { SAL.min = SAL.max = 0; SAL.only = false; salSync(); saveSalary(); }
+    else if (b.dataset.k === "fsel") FACETS[b.dataset.f].sel.delete(b.dataset.c);
+    else if (b.dataset.k === "fhid") { const f = FACETS[b.dataset.f]; f.hidden.delete(b.dataset.c); persistFacet(f); }
+    else { hiddenCompanies.delete(b.dataset.c); persistHidden(); }
+    afterFilterChange();
+  });
+  const n = selectedCompanies.size + hiddenCompanies.size;
+  $("companyN").hidden = !n; $("companyN").textContent = n;
+  $("companyBtn").classList.toggle("on", n > 0);
+  $("salN").hidden = !salaryActive(); $("salN").textContent = "•"; $("salBtn").classList.toggle("on", salaryActive());
+  $("skillN").hidden = !selectedSkills.size; $("skillN").textContent = selectedSkills.size;
+  $("skillBtn").classList.toggle("on", selectedSkills.size > 0);
+  for (const f of Object.values(FACETS)) {
+    const fn = f.sel.size + f.hidden.size;
+    $(f.n).hidden = !fn; $(f.n).textContent = fn;
+    $(f.btn).classList.toggle("on", fn > 0);
+  }
+
+  const rows = $("rows");
+  if (!items.length && loadError) {
+    rows.innerHTML = `<div class="rows-empty">Couldn't load your jobs: ${esc(loadError)}<br><br><button class="btn btn-primary" onclick="loadAll()">Try again</button></div>`;
+    return;
+  }
+  if (!items.length) {
+    rows.innerHTML = `<div class="rows-empty">${!queueLoaded && activeTab !== "applied" ? "Loading your jobs…"
+      : all.length ? noMatchHtml(all)
+      : (activeTab === "pending" ? "Nothing to review.<br>Pull new postings to fill the queue." : `No ${activeTab} jobs yet.`)}</div>`;
+    return;
+  }
+  rows.innerHTML = items.map(j => {
+    const st = stateOf(j);
+    const m = j.match || {};
+    const pct = m.total ? m.score : Math.min(100, Math.round(((j.score || 0) / 25) * 100));
+    return `<div class="row ${j.id === selectedId ? "sel" : ""}" data-id="${esc(j.id)}" role="button" tabindex="0"${j.id === selectedId ? ' aria-current="true"' : ""}>
+      <div class="mono" style="background:${monoColor(j.company)}">${esc(initials(j.company))}</div>
+      <div style="min-width:0">
+        <div class="t">${esc(j.title)}</div>
+        <div class="s"><span class="co">${esc(j.company)}</span>${j.location ? " · " + esc(j.location) : ""}${wpBadge(j)}</div>
+      </div>
+      <div class="r">
+        <span class="dot ${st}" title="${STATE_TEXT[st]}" role="img" aria-label="${STATE_TEXT[st]}"></span>
+        ${(m.total || j.score) ? `<div class="meter" title="${m.total ? `Match ${pct}%: ${m.found.length} of ${m.total} skills this job asks for are on your resume` : `Keyword score ${j.score}`}"><i style="width:${pct}%"></i></div>` : `<span class="sc">&nbsp;</span>`}
+      </div>
+    </div>`;
+  }).join("");
+  rows.querySelectorAll(".row").forEach(r => {
+    r.onclick = () => select(r.dataset.id, true);
+    r.onkeydown = (e) => { if (e.key === "Enter") select(r.dataset.id, true); };
+  });
+  const selEl = rows.querySelector(".row.sel");
+  if (selEl) selEl.scrollIntoView({ block: "nearest" });
+}
+
+function select(id, openMobile = false) {
+  selectedId = id;
+  document.querySelectorAll(".row").forEach(r => {
+    r.classList.toggle("sel", r.dataset.id === id);
+    if (r.dataset.id === id) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current");
+  });
+  const selEl = document.querySelector(".row.sel"); if (selEl) selEl.scrollIntoView({ block: "nearest" });
+  renderDetail();
+  if (openMobile) $("detail").classList.add("open");
+}
+function closeDetail() { $("detail").classList.remove("open"); }
+
+// Notes typed and skill switches flipped on a pending job, kept until it is approved or rejected
+// (job id -> { notes, gaps: Set }), so re-rendering the pane doesn't lose them.
+const drafts = {};
+$("detail").addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.matches("textarea.notes") && el.id.endsWith("-notes")) {
+    const id = el.id.slice(0, -"-notes".length);
+    (drafts[id] = drafts[id] || {}).notes = el.value;
+  } else if (el.matches("input[type=checkbox]")) {
+    const m = el.id.match(/^(.*)-gap-\d+$/);
+    if (!m) return;
+    (drafts[m[1]] = drafts[m[1]] || {}).gaps = new Set(
+      [...document.querySelectorAll(`[id^="${m[1]}-gap-"]`)].filter(c => c.checked).map(c => c.value));
+  }
+});
+function renderDetail() {
+  const d = $("detail");
+  const j = jobById(selectedId);
+  if (!j) {
+    d.innerHTML = `<div class="detail-empty"><div><div class="big">◻</div>Select a job on the left to review it.<br><span style="font-size:12.5px">Use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list.</span></div></div>`;
+    return;
+  }
+  const st = stateOf(j);
+  // Claude's lists once it has reviewed the posting; before that, the automatic comparison with
+  // the resume (webapp/match.py), so both lists are always filled in.
+  const auto = j.match || {};
+  const unreviewedJob = j.status === "pending" && j.needs_review;
+  const matched = unreviewedJob || !(j.matched_skills || []).length ? (auto.found || j.matched_skills || []) : j.matched_skills;
+  const gaps = unreviewedJob ? (auto.missing || []) : (j.gap_skills || []);
+  const pending = j.status === "pending";
+  const draft = pending ? drafts[j.id] : null;  // what was typed/switched here before, if anything
+  const gapOn = (g) => draft && draft.gaps ? draft.gaps.has(g) : (j.confirmed_gap_skills || []).includes(g);
+  const banner = st === "unreviewed"
+    ? `<div class="banner amber"><span class="txt"><b>Auto-matched.</b> ${auto.total ? `${(auto.found || []).length} of the ${auto.total} skills this posting asks for are on your resume` : "Compared with your resume automatically"}. Switch on any missing skill you genuinely have. Optional: Claude can double-check level, stack and remote fit.</span><button class="btn btn-ghost" onclick="copyReviewPrompt()">Copy review prompt</button></div>`
+    : st === "approved"
+    ? `<div class="banner green"><span class="txt"><b>Ready to apply.</b> Paste the apply prompt into Claude Code, or use the autofill extension on the real application page. Neither one submits for you - once you've actually clicked Submit yourself, come back and click "Mark as applied" so it's logged.</span><button class="btn btn-ghost" onclick="copyApplyPrompt('${j.id}')">Copy apply prompt</button></div>`
+    : "";
+
+  const primaryActions = pending
+    ? `<button class="btn btn-reject" onclick="rejectJob('${j.id}')">Reject <kbd>R</kbd></button>
+       <button class="btn btn-approve" onclick="approveJob('${j.id}')">Approve <kbd>A</kbd></button>`
+    : `<button class="btn btn-ghost" onclick="reopenJob('${j.id}')">Move back to Review</button>
+       ${j.status === "approved" ? `<button class="btn btn-ghost" onclick="copyApplyPrompt('${j.id}')">Copy apply prompt</button>
+       <button class="btn btn-approve" onclick="askMarkApplied('${j.id}')">Mark as applied</button>` : ""}`;
+
+  d.innerHTML = `
+    <div class="d-head">
+      <button class="d-back" onclick="closeDetail()"><svg class="i"><use href="#i-back"/></svg>${TITLES[activeTab]}</button>
+      <div class="mono d-mono" style="background:${monoColor(j.company)}">${esc(initials(j.company))}</div>
+      <div class="d-titles">
+        <div class="d-co">${esc(j.company)} <span class="src">${esc(j.source)}</span> <span class="dot ${st}"></span><span style="font-weight:400;color:var(--text-3)">${STATE_TEXT[st]}</span></div>
+        <h2>${esc(j.title)}</h2>
+        <div class="d-meta">
+          ${j.location ? `<span><svg class="i"><use href="#i-pin"/></svg>${esc(j.location)}${wpBadge(j)}</span>` : ""}
+          ${j.distance_miles != null ? `<span class="num">${distText(j.distance_miles)} from home</span>` : ""}
+          ${j.salary ? `<span class="num"><svg class="i"><use href="#i-cash"/></svg>${esc(j.salary)}</span>` : ""}
+          ${(() => {
+            const pull = (j.found_tags || []).find(t => t.startsWith("pull:"));
+            const text = pull ? facetLabel(pull) : j.discovered_at ? dayLabel(String(j.discovered_at).slice(0, 10)) : "";
+            return text ? `<span><svg class="i"><use href="#i-cal"/></svg>Found ${esc(text)}</span>` : "";
+          })()}
+          ${(j.match && j.match.total) ? `<span class="num" title="Share of the hard skills this posting mentions that are on your resume">Match ${j.match.score}% · ${j.match.found.length} of ${j.match.total} skills</span>` : ""}
+        </div>
+        ${wpNote(j)}
+        ${j.thin_posting ? `<div class="wp-note">No posting text came with this job, so it was kept on its title alone and the match can't be judged. Open the posting to read it.</div>` : ""}
+        ${(() => {
+          const work = (j.location_tags || []).filter(t => t.startsWith("work:"));
+          const secs = (j.sector_tags || []).filter(t => t !== "Unclassified");
+          const tag = (facet, t) => `<button class="tag sec ${FACETS[facet].sel.has(t) ? "on" : ""}" data-tagfilter="${facet}" data-t="${esc(t)}" title="Filter the list by ${esc(facetLabel(t))}">${esc(facetLabel(t))}</button>`;
+          return work.length || secs.length ? `<div class="d-tags">${work.map(t => tag("loc", t)).join("")}${secs.map(t => tag("sector", t)).join("")}</div>` : "";
+        })()}
+        ${(j.skill_tags || []).length ? `<div class="d-tags">${j.skill_tags.map(t => `<button class="tag ${selectedSkills.has(t) ? "on" : ""}" data-tagfilter="skill" data-t="${esc(t)}" title="Filter the list by ${esc(t)}">${esc(t)}</button>`).join("")}</div>` : ""}
+      </div>
+      <div class="d-actions">
+        <a class="btn btn-ghost" href="${esc(j.url)}" target="_blank" rel="noopener"><svg class="i" style="width:15px;height:15px"><use href="#i-ext"/></svg>Open posting <kbd>O</kbd></a>
+        ${primaryActions}
+        <div class="menu-wrap">
+          <button class="btn btn-ghost btn-icon" id="moreBtn" aria-label="More actions" onclick="toggleMenu(event)"><svg class="i"><use href="#i-more"/></svg></button>
+          <div class="menu" id="moreMenu">
+            ${!pending ? `<button onclick="reopenJob('${j.id}')"><svg class="i"><use href="#i-undo"/></svg>Move back to Review</button>` : ""}
+            <button data-url="${esc(j.url)}" onclick="copyPlain(this.dataset.url, 'Link copied.'); closeMenu()"><svg class="i"><use href="#i-copy"/></svg>Copy posting link</button>
+            <hr>
+            <button class="danger" data-company="${esc(j.company)}" onclick="askBlock(this.dataset.company)"><svg class="i"><use href="#i-block"/></svg>Block ${esc(j.company)}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-body">
+      ${banner}
+      <div class="cards">
+        <div class="card">
+          <div class="card-h"><h3>Matched from your resume</h3><span class="c num">${matched.length}</span></div>
+          ${matched.length ? `<div class="skills">${matched.map(s => `<span class="skill">${esc(s)}</span>`).join("")}</div>` : `<div class="empty-note">Nothing recorded yet.</div>`}
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Asked for, not on your resume</h3><span class="c num">${gaps.length}</span></div>
+          ${gaps.length ? `<div class="gaps">${gaps.map((g, i) => `
+              <label class="gap">
+                <span class="txt">${esc(g)}<span class="sub">${pending ? "Do you genuinely have this?" : (j.confirmed_gap_skills || []).includes(g) ? "You confirmed this" : "Not confirmed"}</span></span>
+                <span class="switch"><input type="checkbox" id="${j.id}-gap-${i}" value="${esc(g)}" ${gapOn(g) ? "checked" : ""} ${pending ? "" : "disabled"}><span class="tr"></span><span class="kn"></span></span>
+              </label>`).join("")}</div>
+            <div class="gap-help">Only what you switch on is added, and only to this job's resume. Nothing is ever added on its own.</div>`
+            : `<div class="empty-note">Nothing missing that the posting calls out.</div>`}
+        </div>
+        ${resumeCard(j)}
+        ${j.excerpt ? `<div class="card wide"><div class="card-h"><h3>Requirements from the posting</h3><span class="c">excerpt</span></div><div class="excerpt">${esc(j.excerpt)}</div></div>` : ""}
+        <div class="card wide">
+          <div class="card-h"><h3>Notes</h3><span class="c">${pending ? "kept here until you approve or reject" : ""}</span></div>
+          ${pending ? `<textarea class="notes" id="${j.id}-notes" placeholder="Anything to remember about this one">${esc(draft && draft.notes !== undefined ? draft.notes : (j.notes || ""))}</textarea>`
+                    : `<div class="note-ro">${j.notes ? esc(j.notes) : `<span class="empty-note">No notes.</span>`}</div>`}
+        </div>
+      </div>
+    </div>
+    <div class="m-actions">
+      ${pending
+        ? `<button class="btn btn-reject" onclick="rejectJob('${j.id}')">Reject</button><button class="btn btn-approve" onclick="approveJob('${j.id}')">Approve</button>`
+        : `<a class="btn btn-ghost" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting</a>${j.status === "approved" ? `<button class="btn btn-primary" onclick="copyApplyPrompt('${j.id}')">Copy prompt</button><button class="btn btn-approve" onclick="askMarkApplied('${j.id}')">Mark applied</button>` : `<button class="btn btn-ghost" onclick="reopenJob('${j.id}')">Move back</button>`}`}
+    </div>`;
+}
+
+/* ---------------- resume for this job (plain Python: scripts/tailor_resume.py + ats_check.py) ---------------- */
+let tailoringId = null;
+function resumeCard(j) {
+  const t = j.tailored, busy = tailoringId === j.id;
+  const btn = `<button class="btn ${t ? "btn-ghost" : "btn-primary"}" onclick="tailorResume('${j.id}')" ${busy ? "disabled" : ""}>${busy ? "Tailoring…" : t ? "Re-tailor resume" : "Tailor resume"}</button>`;
+  const head = `<div class="card-h"><h3>Resume for this job</h3><span class="c">Python only, no Claude</span></div>`;
+  if (!t) return `<div class="card wide" id="resumeCard">${head}
+      <div class="ats-top"><span class="ats-sub">Reorders your skills, achievements and bullets so the ones this posting asks for come first, then runs an ATS-style check. Nothing is reworded, and no skill is added unless you tick it.</span><div class="ats-links">${btn}</div></div>
+    </div>`;
+  const a = t.ats || {}, added = new Set((t.added_skills || []).map(x => x.skill));
+  const cls = a.score == null ? "" : a.score >= 75 ? "good" : a.score >= 50 ? "mid" : "low";
+  const id = encodeURIComponent(j.id);
+  const ver = encodeURIComponent(t.tailored_at || "");  // new link per tailoring: no stale browser copy
+  const links = `${t.files_dir ? `<button class="btn btn-ghost" onclick="openJobFolder('${j.id}')">Open folder</button>` : ""}${t.resume_pdf_path ? `<a class="btn btn-ghost" href="/api/queue/${id}/tailored-file?which=pdf&v=${ver}" target="_blank" rel="noopener">Open PDF</a>` : ""}
+      <a class="btn btn-ghost" href="/api/queue/${id}/tailored-file?which=docx&v=${ver}">Download .docx</a>${btn}`;
+  const c = t.changes;
+  const changed = c ? [
+    c.groups_moved ? `Skill groups now lead with <b>${c.groups_first.map(esc).join(", ")}</b>` : "",
+    c.skills_first.length ? `Moved to the front of their group, because this posting asks for them: ${c.skills_first.map(esc).join(", ")}` : "",
+    c.bullets_moved ? `${c.bullets_moved} of ${c.bullets_total} experience bullets reordered${c.first_bullet ? ` - now opening with “${esc(c.first_bullet)}…”` : ""}` : "",
+    c.achievements_moved ? `${c.achievements_moved} of ${c.achievements_total} achievements reordered` : "",
+    (t.added_skills || []).length ? `Added (you confirmed them): ${t.added_skills.map(x => esc(x.skill)).join(", ")}` : "",
+  ].filter(Boolean) : [];
+  const found = (a.found || []).map(s => added.has(s)
+    ? `<label title="You added this. Untick and re-tailor to take it off."><input type="checkbox" data-remove value="${esc(s)}" checked>${esc(s)} <span class="sub">added by you</span></label>`
+    : `<span class="skill">${esc(s)}</span>`).join("");
+  const missing = (a.missing || []).map(s => `<label><input type="checkbox" data-add value="${esc(s)}">${esc(s)}</label>`).join("");
+  return `<div class="card wide" id="resumeCard">${head}
+    <div class="ats-top">
+      <div><div class="ats-score ${cls} num">${a.score == null ? "n/a" : a.score + "%"}</div>
+        <div class="ats-sub">ATS keyword match: ${(a.found || []).length} of ${a.total || 0} keywords${t.score_before != null && t.score_before !== a.score ? ` (${t.score_before}% before the skills you added)` : ""}</div></div>
+      <div class="ats-links">${links}</div>
+    </div>
+    ${t.files_dir ? `<div class="ats-note">Saved as <b>${esc(String(t.resume_pdf_path || t.resume_path).split("/").pop())}</b> in <b>${esc(t.files_dir)}</b>. The file name is just your name, the same for every job, so employers can't tell it was made for them.</div>` : ""}
+    ${t.pdf_error ? `<div class="ats-note" style="color:var(--amber)">PDF not made: ${esc(t.pdf_error)}. The .docx is ready.</div>` : ""}
+    ${c ? `<div class="ats-h">What changed from your master resume</div>
+      <ul class="ats-changes">${changed.length ? changed.map(x => `<li>${x}</li>`).join("") : "<li>Nothing to reorder - your master resume already leads with what this posting asks for.</li>"}</ul>
+      <div class="ats-note">Your wording is never changed - tailoring reorders your own content and adds only skills you tick below. To raise the match, tick the missing skills you genuinely have and re-tailor.</div>` : ""}
+    <div class="ats-h">ATS checks</div>
+    <ul class="ats-checks">${(a.checks || []).map(c => `<li><span class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✕"}</span><span>${esc(c.name)} <span class="d">- ${esc(c.detail)}</span></span></li>`).join("")}</ul>
+    ${found ? `<div class="ats-h">On your resume</div><div class="skills ats-miss">${found}</div>` : ""}
+    ${missing ? `<div class="ats-h">Posting asks for, not on your resume</div><div class="ats-miss">${missing}</div>
+      <div class="ats-note">Tick only what you genuinely have, then Re-tailor - it goes into the right skill group on this job's resume only.</div>` : ""}
+    ${(t.added_skills || []).length ? `<div class="ats-note">Added: ${t.added_skills.map(x => `${esc(x.skill)} → ${esc(x.category)}`).join(", ")}</div>` : ""}
+    <div class="ats-note">Keyword matching against the posting, the way ATS filters and recruiter searches work - not any vendor's exact score. Reordering helps a person skimming; the score only goes up when you add skills you really have. Built ${esc(String(t.tailored_at || "").replace("T", " "))}.</div>
+  </div>`;
+}
+async function openJobFolder(id) {
+  try { await api(`/api/queue/${encodeURIComponent(id)}/open-folder`, { method: "POST" }); }
+  catch (e) { toast("Could not open the folder: " + e.message, { ms: 7000 }); }
+}
+async function tailorResume(id) {
+  const j = jobById(id);
+  if (!j || tailoringId) return;
+  // Skills switched on in EITHER place count: the "Asked for, not on your resume" card's switches
+  // and this card's boxes (which only appear after a first tailoring). Switched off -> removed.
+  const vals = (sel) => [...document.querySelectorAll(sel)].map(i => i.value);
+  const add = [...new Set([...vals("#resumeCard input[data-add]:checked"), ...vals("#detail .gaps input[type=checkbox]:checked")])];
+  const remove = [...vals("#resumeCard input[data-remove]:not(:checked)"),
+                  ...vals("#detail .gaps input[type=checkbox]:not(:checked)").filter(s => (j.confirmed_gap_skills || []).includes(s))]
+    .filter(s => !add.includes(s));
+  tailoringId = id; renderDetail();
+  try {
+    const r = await fetch(`/api/queue/${encodeURIComponent(id)}/tailor-resume`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ add, remove }) });
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || r.statusText);
+    j.tailored = data.tailored; j.confirmed_gap_skills = data.confirmed_gap_skills;
+    if (drafts[id]) drafts[id].gaps = new Set(data.confirmed_gap_skills);
+    toast(`Resume tailored - ATS keyword match ${data.tailored.ats.score ?? "n/a"}%.`);
+  } catch (e) {
+    toast(`Could not tailor the resume: ${e.message}`);
+  } finally {
+    tailoringId = null;
+    if (selectedId === id) renderDetail();
+  }
+}
+
+function renderTracker() {
+  const d = $("detail");
+  d.classList.remove("open");
+  const cols = tracker.length ? Object.keys(tracker[0]) : [];
+  const cls = (v) => { const s = String(v || "").toLowerCase(); return s.startsWith("applied") ? "applied" : s.startsWith("needs") ? "needs" : s.startsWith("failed") ? "failed" : s.startsWith("skipped") ? "skipped" : ""; };
+  d.innerHTML = `<div class="tracker">
+    <h1>Applied log</h1>
+    <div class="sub">${tracker.length ? `${tracker.length} application${tracker.length === 1 ? "" : "s"}, newest first - from your Excel tracker.` : "From your Excel tracker."}</div>
+    ${tracker.length ? `<div class="table-wrap"><table>
+      <thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${tracker.slice().reverse().map(r => `<tr>${cols.map(c => {
+        const v = r[c] ?? "";
+        if (c === "Status") return `<td><span class="st ${cls(v)}">${esc(v)}</span></td>`;
+        if (c === "Job URL" && v) return `<td><a href="${esc(v)}" target="_blank" rel="noopener">Open</a></td>`;
+        if (c === "Date Applied") return `<td class="num" style="white-space:nowrap">${esc(String(v).slice(0, 10))}</td>`;
+        return `<td>${esc(v)}</td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>` : `<div class="rows-empty">Nothing logged yet. After you submit an application, click Mark as applied on the job and it appears here.</div>`}
+  </div>`;
+}
+
+/* ---------------- company popover ---------------- */
+function renderCompanyPop() {
+  const all = inTab(), counts = {};
+  all.forEach(j => { counts[j.company] = (counts[j.company] || 0) + 1; });
+  const companies = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  const q = (popQuery || "").toLowerCase();
+  const list = companies.filter(c => !q || c.toLowerCase().includes(q));
+  $("companyPop").innerHTML = `
+    <div class="pop-h">
+      <div class="row2"><h4>Companies</h4>${(selectedCompanies.size || hiddenCompanies.size) ? `<a href="#" onclick="clearCompanyFilters(); return false;" style="font-size:12.5px">Reset</a>` : `<span class="hint">${companies.length}</span>`}</div>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="popSearch" placeholder="Find a company" value="${esc(popQuery)}" autocomplete="off"></label>
+    </div>
+    <div class="pop-list" role="listbox" aria-multiselectable="true">
+      ${list.map(c => `<div class="co-row ${selectedCompanies.has(c) ? "sel" : ""} ${hiddenCompanies.has(c) ? "hid" : ""}" data-c="${esc(c)}" role="option" tabindex="0" aria-selected="${selectedCompanies.has(c)}">
+        <span class="cb"><svg><use href="#i-tick"/></svg></span>
+        <span class="nm">${esc(c)}</span>
+        <span class="n num">${counts[c]}</span>
+        <button class="hd" data-c="${esc(c)}" title="${hiddenCompanies.has(c) ? "Show again" : "Hide from list"}" aria-label="${hiddenCompanies.has(c) ? "Show again" : "Hide from list"}"><svg><use href="${hiddenCompanies.has(c) ? "#i-undo" : "#i-block"}"/></svg></button>
+      </div>`).join("") || `<div class="rows-empty" style="padding:24px">No company matches.</div>`}
+    </div>
+    <div class="pop-f"><span>Tick to show only those companies</span><span>Hidden ones stay hidden</span></div>`;
+  const pop = $("companyPop");
+  pop.querySelectorAll(".co-row").forEach(r => r.onclick = (e) => {
+    if (e.target.closest(".hd")) return;
+    const c = r.dataset.c;
+    if (hiddenCompanies.has(c)) { hiddenCompanies.delete(c); persistHidden(); }
+    else if (selectedCompanies.has(c)) selectedCompanies.delete(c); else selectedCompanies.add(c);
+    afterFilterChange();
+  });
+  pop.querySelectorAll(".hd").forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    const c = b.dataset.c;
+    if (hiddenCompanies.has(c)) hiddenCompanies.delete(c); else { hiddenCompanies.add(c); selectedCompanies.delete(c); }
+    persistHidden(); afterFilterChange();
+  });
+  const ps = $("popSearch");
+  ps.oninput = () => { popQuery = ps.value; const pos = ps.selectionStart; renderCompanyPop(); const again = $("popSearch"); again.focus(); again.setSelectionRange(pos, pos); };
+}
+let popQuery = "";
+let skillQuery = "";
+
+/* ---------------- skill popover ---------------- */
+function renderSkillPop() {
+  const all = inTab(), counts = {};
+  all.forEach(j => (j.skill_tags || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+  const order = SKILL_ORDER.length ? SKILL_ORDER : Object.keys(counts);
+  const skills = order.filter(s => counts[s] || selectedSkills.has(s)).sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b));
+  const q = skillQuery.toLowerCase();
+  const list = skills.filter(s => !q || s.toLowerCase().includes(q));
+  $("skillPop").innerHTML = `
+    <div class="pop-h">
+      <div class="row2"><h4>Skills mentioned</h4>${selectedSkills.size ? `<a href="#" onclick="selectedSkills.clear(); afterFilterChange(); return false;" style="font-size:12.5px">Reset</a>` : `<span class="hint">${skills.length}</span>`}</div>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="skillSearch" placeholder="Find a skill" value="${esc(skillQuery)}" autocomplete="off"></label>
+    </div>
+    <div class="pop-list" role="listbox" aria-multiselectable="true">
+      ${list.map(s => `<div class="co-row ${selectedSkills.has(s) ? "sel" : ""}" data-s="${esc(s)}" role="option" tabindex="0" aria-selected="${selectedSkills.has(s)}">
+        <span class="cb"><svg><use href="#i-tick"/></svg></span>
+        <span class="nm">${esc(s)}</span>
+        <span class="n num">${counts[s] || 0}</span>
+        <span></span>
+      </div>`).join("") || `<div class="rows-empty" style="padding:24px">${skills.length ? "No skill matches." : "No skill mentions in this list yet."}</div>`}
+    </div>
+    <div class="pop-f">
+      <span>Counted from title, posting text and Claude's lists</span>
+      <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="skillAll" ${skillMode === "all" ? "checked" : ""} style="accent-color:var(--accent);margin:0">Must have all</label>
+    </div>`;
+  const pop = $("skillPop");
+  pop.querySelectorAll(".co-row").forEach(r => r.onclick = () => {
+    const s = r.dataset.s;
+    if (selectedSkills.has(s)) selectedSkills.delete(s); else selectedSkills.add(s);
+    afterFilterChange();
+  });
+  $("skillAll").onchange = (e) => { skillMode = e.target.checked ? "all" : "any"; afterFilterChange(); };
+  const ss = $("skillSearch");
+  ss.oninput = () => { skillQuery = ss.value; const pos = ss.selectionStart; renderSkillPop(); const again = $("skillSearch"); again.focus(); again.setSelectionRange(pos, pos); };
+}
+
+/* ---------------- location / sector popovers ---------------- */
+function renderFacetPop(key) {
+  const f = FACETS[key], all = inTab(), counts = {};
+  all.forEach(j => (j[f.field] || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+  const tags = [...new Set([...Object.keys(counts), ...f.sel, ...f.hidden])];
+  const q = f.query.toLowerCase();
+  const shown = tags.filter(t => !q || facetLabel(t).toLowerCase().includes(q));
+  const byCount = (a, b) => (counts[b] || 0) - (counts[a] || 0) || facetLabel(a).localeCompare(facetLabel(b));
+  const row = (t) => `<div class="co-row ${f.sel.has(t) ? "sel" : ""} ${f.hidden.has(t) ? "hid" : ""}" data-t="${esc(t)}" role="option" tabindex="0" aria-selected="${f.sel.has(t)}">
+      <span class="cb"><svg><use href="#i-tick"/></svg></span>
+      <span class="nm">${esc(facetLabel(t))}</span>
+      <span class="n num">${counts[t] || 0}</span>
+      <button class="hd" data-t="${esc(t)}" title="${f.hidden.has(t) ? "Show again" : "Hide from list"}" aria-label="${f.hidden.has(t) ? "Show again" : "Hide from list"}"><svg><use href="${f.hidden.has(t) ? "#i-undo" : "#i-block"}"/></svg></button>
+    </div>`;
+  let body;
+  const groups = key === "loc" ? LOC_GROUPS : key === "src" ? SRC_GROUPS : key === "found" ? FOUND_GROUPS : null;
+  if (groups) {
+    body = groups.map(([kind, label]) => {
+      const group = shown.filter(t => t.startsWith(kind + ":"));
+      if (kind === "work") group.sort((a, b) => WORK_ORDER.indexOf(facetLabel(a)) - WORK_ORDER.indexOf(facetLabel(b)));
+      else if (kind === "near") group.sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)));
+      else if (key === "found") group.sort((a, b) => b.localeCompare(a));  // newest first
+      else group.sort(byCount);
+      return group.length ? `<div class="pop-sec">${label}</div>${group.map(row).join("")}` : "";
+    }).join("");
+  } else {
+    body = shown.sort((a, b) => (a === "Unclassified") - (b === "Unclassified") || byCount(a, b)).map(row).join("");
+  }
+  const active = f.sel.size || f.hidden.size;
+  $(f.pop).innerHTML = `
+    <div class="pop-h">
+      <div class="row2"><h4>${f.title}</h4>${active ? `<a href="#" data-reset style="font-size:12.5px">Reset</a>` : `<span class="hint">${tags.length}</span>`}</div>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="${f.search}" placeholder="${f.find}" value="${esc(f.query)}" autocomplete="off"></label>
+    </div>
+    <div class="pop-list" role="listbox" aria-multiselectable="true">${body || `<div class="rows-empty" style="padding:24px">${tags.length ? "Nothing matches." : "No jobs in this list yet."}</div>`}</div>
+    <div class="pop-f"><span>${f.foot}</span><span>Hidden ones stay hidden</span></div>`;
+  const pop = $(f.pop);
+  const reset = pop.querySelector("[data-reset]");
+  if (reset) reset.onclick = (e) => { e.preventDefault(); f.sel.clear(); f.hidden.clear(); persistFacet(f); afterFilterChange(); };
+  pop.querySelectorAll(".co-row").forEach(r => r.onclick = (e) => {
+    if (e.target.closest(".hd")) return;
+    const t = r.dataset.t;
+    if (f.hidden.has(t)) { f.hidden.delete(t); persistFacet(f); }
+    else if (f.sel.has(t)) f.sel.delete(t); else f.sel.add(t);
+    afterFilterChange();
+  });
+  pop.querySelectorAll(".hd").forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    const t = b.dataset.t;
+    if (f.hidden.has(t)) f.hidden.delete(t); else { f.hidden.add(t); f.sel.delete(t); }
+    persistFacet(f); afterFilterChange();
+  });
+  const s = $(f.search);
+  s.oninput = () => { f.query = s.value; const pos = s.selectionStart; renderFacetPop(key); const again = $(f.search); again.focus(); again.setSelectionRange(pos, pos); };
+}
+// Clickable tags in the detail pane (skills, work type, sectors) toggle the matching filter.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tagfilter]");
+  if (!b) return;
+  const t = b.dataset.t, set = b.dataset.tagfilter === "skill" ? selectedSkills : FACETS[b.dataset.tagfilter].sel;
+  if (set.has(t)) set.delete(t); else set.add(t);
+  afterFilterChange();
+});
+
+function afterFilterChange() {
+  if (!visible().some(j => j.id === selectedId)) selectedId = (visible()[0] || {}).id || null;
+  renderAll();
+}
+function clearCompanyFilters() { selectedCompanies.clear(); hiddenCompanies.clear(); persistHidden(); afterFilterChange(); }
+// Which button opens which popover, so aria-expanded and focus can follow it.
+const POP_BTN = { companyPop: "companyBtn", skillPop: "skillBtn", salPop: "salBtn" };
+for (const f of Object.values(FACETS)) POP_BTN[f.pop] = f.btn;
+for (const id of Object.values(POP_BTN)) { $(id).setAttribute("aria-haspopup", "true"); $(id).setAttribute("aria-expanded", "false"); }
+let popOpenId = null;
+function openPop(which = "companyPop") {
+  closePop(false);
+  popOpenId = which;
+  $(which).classList.add("open"); $("scrim").classList.add("show");
+  $(POP_BTN[which]).setAttribute("aria-expanded", "true");
+  const inputId = { companyPop: "popSearch", skillPop: "skillSearch", locPop: "locSearch", sectorPop: "sectorSearch", srcPop: "srcSearch", foundPop: "foundSearch" }[which];
+  setTimeout(() => { const s = $(inputId); if (s && window.innerWidth > 1000) s.focus(); }, 0);
+}
+function closePop(restoreFocus = true) {
+  const was = popOpenId; popOpenId = null;
+  ["companyPop", "skillPop", "salPop", "locPop", "sectorPop", "srcPop", "foundPop"].forEach(id => $(id).classList.remove("open"));
+  $("scrim").classList.remove("show");
+  Object.values(POP_BTN).forEach(id => $(id).setAttribute("aria-expanded", "false"));
+  if (restoreFocus && was) $(POP_BTN[was]).focus();  // back to the button that opened it
+}
+// Enter or Space on a focused filter row does what a click does; focus stays on that row.
+document.querySelectorAll(".pop").forEach(pop => pop.addEventListener("keydown", (e) => {
+  const row = e.target.closest(".co-row");
+  if (!row || e.target !== row || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  const attr = ["data-c", "data-s", "data-t"].find(a => row.hasAttribute(a));
+  const val = row.getAttribute(attr);
+  row.click();
+  const again = [...pop.querySelectorAll(".co-row")].find(r => r.getAttribute(attr) === val);
+  if (again) again.focus();
+}));
+$("companyBtn").onclick = () => $("companyPop").classList.contains("open") ? closePop() : openPop("companyPop");
+$("salBtn").onclick = () => $("salPop").classList.contains("open") ? closePop() : openPop("salPop");
+function salSync() {
+  $("salMin").value = SAL.min || ""; $("salMax").value = SAL.max || ""; $("salOnly").checked = !!SAL.only;
+}
+function salChanged() {
+  SAL.min = parseInt($("salMin").value) || 0; SAL.max = parseInt($("salMax").value) || 0; SAL.only = $("salOnly").checked;
+  try { localStorage.setItem("salFilter", JSON.stringify(SAL)); } catch (e) {}
+  afterFilterChange();
+}
+["salMin", "salMax", "salOnly"].forEach(id => $(id).addEventListener("input", salChanged));
+$("salClear").onclick = () => { SAL.min = SAL.max = 0; SAL.only = false; salSync(); salChanged(); };
+salSync();
+$("skillBtn").onclick = () => $("skillPop").classList.contains("open") ? closePop() : openPop("skillPop");
+for (const f of Object.values(FACETS)) $(f.btn).onclick = () => $(f.pop).classList.contains("open") ? closePop() : openPop(f.pop);
+$("scrim").onclick = () => { closePop(); closeMenu(); };
+
+function toggleMenu(e) { e.stopPropagation(); $("moreMenu").classList.toggle("open"); }
+function closeMenu() { const m = $("moreMenu"); if (m) m.classList.remove("open"); }
+document.addEventListener("click", (e) => { if (!e.target.closest("#moreMenu, #moreBtn")) closeMenu(); });
+
+/* ---------------- search ---------------- */
+$("filterInput").addEventListener("input", (e) => { filterText = e.target.value; afterFilterChange(); });
+
+/* ---------------- sort ---------------- */
+$("sortSel").value = SORTS[sortMode] ? sortMode : "match-desc";
+$("sortSel").addEventListener("change", (e) => {
+  sortMode = e.target.value;
+  try { localStorage.setItem("sortMode", sortMode); } catch (err) {}
+  afterFilterChange();
+  const first = visible()[0];  // jump to the top of the new order
+  if (first) { selectedId = first.id; renderAll(); $("rows").scrollTop = 0; }
+});
+$("clearSearch").onclick = () => { filterText = ""; $("filterInput").value = ""; afterFilterChange(); };
+
+/* ---------------- tabs ---------------- */
+function switchTab(tab) {
+  activeTab = tab; selectedCompanies.clear(); closeDetail();
+  selectedId = (visible()[0] || {}).id || null;
+  renderAll();
+}
+["tabs", "tabbar"].forEach(id => $(id).addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) switchTab(b.dataset.tab); }));
+// Narrow windows: the sidebar (pull, prompts, profile...) opens as a full-screen drawer from "More".
+function setNavOpen(open) {
+  $("app").classList.toggle("nav-open", open);
+  $("moreTab").setAttribute("aria-expanded", String(open));
+  $("moreTab").classList.toggle("active", open);
+}
+$("moreTab").addEventListener("click", () => setNavOpen(!$("app").classList.contains("nav-open")));
+// Choosing a list or anything that opens a dialog from the drawer puts it away again.
+document.querySelector(".nav").addEventListener("click", (e) => { if (e.target.closest("button.nav-item")) setNavOpen(false); });
+
+/* ---------------- keyboard ---------------- */
+document.addEventListener("keydown", (e) => {
+  // Escape closes an open popover or menu first, even from inside its search box.
+  if (e.key === "Escape" && (document.querySelector(".pop.open") || document.querySelector("#moreMenu.open"))) {
+    closePop(); closeMenu(); return;
+  }
+  if (document.querySelector("dialog[open]")) return;  // a dialog has the focus, not the job list
+  if (e.key === "Escape" && $("app").classList.contains("nav-open")) { setNavOpen(false); return; }
+  if (e.target.matches("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (activeTab === "tracker") return;
+  const items = visible(); if (!items.length) return;
+  const i = items.findIndex(j => j.id === selectedId);
+  if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); select(items[Math.min(items.length - 1, i + 1)].id); }
+  else if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); select(items[Math.max(0, i - 1)].id); }
+  else if (e.key === "Escape") { closePop(); closeMenu(); closeDetail(); }
+  else if (!selectedId) return;
+  else if (e.key === "a" && activeTab === "pending") approveJob(selectedId);
+  else if (e.key === "r" && activeTab === "pending") rejectJob(selectedId);
+  else if (e.key === "o") { const j = jobById(selectedId); if (j) window.open(j.url, "_blank", "noopener"); }
+});
+
+/* ---------------- decisions ---------------- */
+function nextAfter(id) {
+  const items = visible(); const i = items.findIndex(j => j.id === id);
+  return (items[i + 1] || items[i - 1] || {}).id || null;
+}
+async function post(url, body) {
+  return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+}
+// Like fetch, but throws an Error with a sentence worth showing when the answer isn't OK.
+async function api(url, opts) {
+  let res;
+  try { res = await fetch(url, opts); }
+  catch (e) { throw new Error("Couldn't reach the dashboard - is its window still open?"); }
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* not JSON */ }
+  if (!res.ok) throw new Error((data && data.error) || "The dashboard answered " + res.status);
+  return data;
+}
+function apiPost(url, body) {
+  return api(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+}
+// Decisions are optimistic: the local job and the screen change at once, the server hears about it
+// in the background (one request at a time, in order), and a refusal puts everything back.
+let decisionChain = Promise.resolve();
+function sendInOrder(url, body) {
+  const p = decisionChain.then(() => apiPost(url, body));
+  decisionChain = p.catch(() => {});
+  return p;
+}
+const snapshot = (j) => ({ status: j.status, notes: j.notes, confirmed_gap_skills: j.confirmed_gap_skills });
+function restore(j, before) { Object.assign(j, before); }
+async function approveJob(id) {
+  const j = jobById(id); if (!j || j.status !== "pending") return;
+  const confirmed = Array.from(document.querySelectorAll(`[id^="${id}-gap-"]`)).filter(c => c.checked).map(c => c.value);
+  const notesEl = $(`${id}-notes`);
+  const notes = notesEl ? notesEl.value : undefined;
+  const next = nextAfter(id);
+  const before = snapshot(j), draft = drafts[id];
+  // The same merge the server does: skills confirmed on the resume card aren't gap toggles - keep them.
+  const gapList = new Set(j.gap_skills || []);
+  j.confirmed_gap_skills = confirmed.concat((before.confirmed_gap_skills || []).filter(s => !gapList.has(s) && !confirmed.includes(s)));
+  j.status = "approved"; if (notes !== undefined) j.notes = notes;
+  delete drafts[id];
+  selectedId = next; closeDetail(); renderAll();
+  toast(`Approved ${j.company}${confirmed.length ? ` with ${confirmed.length} confirmed skill(s)` : ""}.`, { undo: () => undoTo(id) });
+  try { await sendInOrder(`/api/queue/${id}/approve`, { confirmed_gap_skills: confirmed, notes }); }
+  catch (e) {
+    restore(j, before); if (draft) drafts[id] = draft; selectedId = id; renderAll();
+    toast(`Could not approve ${j.company}: ${e.message}`, { ms: 7000 });
+  }
+}
+async function rejectJob(id) {
+  const j = jobById(id); if (!j || j.status !== "pending") return;
+  const notesEl = $(`${id}-notes`);
+  const reason = notesEl && notesEl.value !== (j.notes || "") ? notesEl.value : "";
+  const next = nextAfter(id);
+  const before = snapshot(j), draft = drafts[id];
+  j.status = "rejected"; if (reason) j.notes = reason;
+  delete drafts[id];
+  selectedId = next; closeDetail(); renderAll();
+  toast(`Rejected ${j.company}.`, { undo: () => undoTo(id) });
+  try { await sendInOrder(`/api/queue/${id}/reject`, { reason }); }
+  catch (e) {
+    restore(j, before); if (draft) drafts[id] = draft; selectedId = id; renderAll();
+    toast(`Could not reject ${j.company}: ${e.message}`, { ms: 7000 });
+  }
+}
+async function undoTo(id) {
+  const j = jobById(id); if (!j) return;
+  const before = snapshot(j);
+  j.status = "pending";
+  if (activeTab === "pending") selectedId = id;
+  renderAll();
+  toast("Moved back to Review.");
+  try { await sendInOrder(`/api/queue/${id}/reopen`); }
+  catch (e) {
+    restore(j, before);
+    if (!visible().some(x => x.id === selectedId)) selectedId = (visible()[0] || {}).id || null;
+    renderAll();
+    toast("Could not move it back to Review: " + e.message, { ms: 7000 });
+  }
+}
+async function reopenJob(id) {
+  const j = jobById(id); if (!j) return;
+  const before = snapshot(j), next = nextAfter(id);
+  j.status = "pending";
+  closeMenu(); closeDetail();
+  selectedId = next; renderAll();
+  toast("Moved back to Review.");
+  try { await sendInOrder(`/api/queue/${id}/reopen`); }
+  catch (e) {
+    restore(j, before); selectedId = id; renderAll();
+    toast("Could not move it back to Review: " + e.message, { ms: 7000 });
+  }
+}
+
+function askMarkApplied(id) {
+  const j = jobById(id); if (!j) return;
+  $("markAppliedText").textContent = `Logs ${j.company} - ${j.title} to your Applied log and removes it from Approved. Only do this after you've actually clicked Submit on the real application yourself - nothing here can see that it happened.`;
+  $("markAppliedNotes").value = j.notes || "";
+  const dlg = $("markAppliedDialog");
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "ok") return;
+    const res = await post(`/api/queue/${id}/mark-applied`, { notes: $("markAppliedNotes").value });
+    const data = await res.json();
+    if (!data.ok) { toast("Could not mark as applied: " + (data.error || "unknown error")); return; }
+    selectedId = nextAfter(id);
+    closeDetail();
+    await loadAll();
+    toast(`Marked ${j.company} as applied.`);
+  };
+  dlg.showModal();
+}
+
+/* ---------------- profiles ---------------- */
+let profileInfo = null;
+async function loadProfile() {
+  try { profileInfo = await (await fetch("/api/profile", { cache: "no-store" })).json(); } catch (e) { return; }
+  // A dashboard started before profiles could be switched (templates reload, the server doesn't)
+  // sends only names and has no switch routes - it needs one restart.
+  profileInfo.oldServer = !("can_switch" in profileInfo);
+  if (profileInfo.oldServer) {
+    profileInfo.profiles = (profileInfo.profiles || []).map(n => typeof n === "string"
+      ? { name: n, active: n === profileInfo.name, pending: 0, approved: 0, titles: [], has_resume: true } : n);
+  }
+  const el = $("profileNote");
+  el.innerHTML = `Profile: <b>${esc(profileInfo.name)}</b>`;
+  el.hidden = false;
+  $("profileLink").textContent = profileInfo.profiles.length > 1 ? "Switch or add profile" : "Add a profile";
+}
+
+async function openProfiles() {
+  await loadProfile();
+  if (!profileInfo) { toast("Couldn't reach the dashboard - is its window still open?"); return; }
+  if (profileInfo.oldServer) {
+    toast("One restart needed: close the dashboard window and run Start Review Dashboard.bat again - then Add a profile works.", { ms: 10000 });
+    return;
+  }
+  $("profList").innerHTML = profileInfo.profiles.map(x => `
+    <div class="prof-row${x.active ? " on" : ""}">
+      <div class="prof-main"><b>${esc(x.name)}</b>${x.active ? `<span class="prof-cur">Current</span>` : ""}
+        <span class="sub">${x.pending} in review · ${x.approved} approved${x.titles.length ? " · " + esc(x.titles.join(", ")) : ""}${x.has_resume ? "" : " · no resume yet"}</span></div>
+      <button type="button" class="btn btn-ghost" data-rename="${esc(x.name)}">Rename</button>
+      ${x.active ? "" : `<button type="button" class="btn btn-ghost" data-switch="${esc(x.name)}">Switch</button>
+        <button type="button" class="btn btn-ghost prof-del" data-delete="${esc(x.name)}" aria-label="Delete ${esc(x.name)}">Delete</button>`}
+    </div>`).join("")
+    + (profileInfo.profiles.length === 1
+      ? `<p class="prof-only">This is your only profile so far. Add one below - it shows up here and you can switch back and forth any time.</p>` : "");
+  $("profCopyName").textContent = profileInfo.name;
+  $("profNewName").value = "";
+  if (!$("profileDialog").open) $("profileDialog").showModal();
+}
+
+// The server restarts onto the other profile; wait until it answers as that profile, then reload.
+async function switchProfile(name, { create = false, copy = true } = {}) {
+  let data;
+  try {
+    const res = await post(create ? "/api/profile/new" : "/api/profile/switch", create ? { name, copy } : { name });
+    data = await res.json();
+  } catch (e) { toast("Could not switch profiles: " + e); return; }
+  if (!data.ok) { toast(data.error || "Could not switch profiles."); return; }
+  $("profileDialog").close();
+  if (!data.restarting) { toast(data.message || "Saved."); return; }
+  const target = data.name || name;
+  toast(`Switching to ${target}…`, { ms: 30000 });
+  await waitForProfile(target, create && !copy);
+}
+
+// The server is restarting onto `target`: wait until it answers as that profile, then reload.
+async function waitForProfile(target, goSetup = false) {
+  const started = Date.now();
+  await new Promise(r => setTimeout(r, 800));
+  while (Date.now() - started < 30000) {
+    try {
+      const p = await (await fetch("/api/profile", { cache: "no-store" })).json();
+      if (p.name === target) { location.href = goSetup ? "/setup" : "/"; return; }
+    } catch (e) { /* restarting */ }
+    await new Promise(r => setTimeout(r, 500));
+  }
+  toast("The dashboard didn't come back. Close its window and run Start Review Dashboard.bat.", { ms: 10000 });
+}
+
+$("profList").addEventListener("click", e => {
+  const b = e.target.closest("[data-switch]");
+  if (b) switchProfile(b.dataset.switch);
+  const d = e.target.closest("[data-delete]");
+  if (d) askDeleteProfile(d.dataset.delete);
+  const r = e.target.closest("[data-rename]");
+  if (r) askRenameProfile(r.dataset.rename);
+});
+
+// The folder is the profile's name, so renaming the one in use restarts the dashboard onto it.
+function askRenameProfile(name) {
+  const active = profileInfo && profileInfo.name === name;
+  $("profRenTitle").textContent = `Rename ${name}`;
+  $("profRenText").textContent = "Its jobs, resume, settings and generated files all move with it."
+    + (active ? " The dashboard reloads on the renamed profile, which takes a few seconds." : "");
+  const inp = $("profRenName");
+  inp.value = name;
+  const dlg = $("profRenameDialog");
+  dlg.dataset.profile = name;
+  dlg.showModal();
+  setTimeout(() => { inp.focus(); inp.select(); }, 50);
+}
+
+// Done on submit rather than on the dialog's close event: this dialog opens on top of the
+// Profiles one, and a stacked dialog doesn't reliably get a close event - a Rename button that
+// quietly did nothing is worse than no button at all.
+$("profRenameDialog").querySelector("form").addEventListener("submit", async e => {
+  const dlg = $("profRenameDialog");
+  const name = dlg.dataset.profile || "";
+  const next = $("profRenName").value.trim().replace(/\s+/g, "-");
+  if (!e.submitter || e.submitter.value !== "ok" || !name || !next || next === name) return;
+  let data;
+  try { data = await (await post("/api/profile/rename", { name, new_name: next })).json(); }
+  catch (err) { toast("Could not rename the profile: " + err); return; }
+  if (!data.ok) { toast(data.error || "Could not rename the profile.", { ms: 8000 }); return; }
+  if (data.restarting) { toast(`Renaming to ${data.name || next}…`, { ms: 30000 }); await waitForProfile(data.name || next); return; }
+  toast(`Renamed to ${data.name || next}.`);
+  openProfiles();
+});
+
+// Only profiles you're not using; typing the name confirms. The server moves the folder to
+// profiles/.deleted/ rather than erasing it.
+function askDeleteProfile(name) {
+  const x = profileInfo.profiles.find(p => p.name === name) || { pending: 0, approved: 0 };
+  const jobs = x.pending + x.approved;
+  $("profDelTitle").textContent = `Delete ${name}?`;
+  $("profDelText").textContent = `Its resume, search settings, ${jobs} job${jobs === 1 ? "" : "s"} and generated files leave the dashboard. `
+    + `The folder is moved to profiles/.deleted/, so you can still get it back by moving it into profiles/ again.`;
+  $("profDelName").textContent = name;
+  const typ = $("profDelType"), ok = $("profDelOk");
+  typ.value = ""; ok.disabled = true;
+  typ.oninput = () => { ok.disabled = typ.value.trim() !== name; };
+  const dlg = $("profDeleteDialog");
+  dlg.dataset.profile = name;
+  dlg.showModal();
+  setTimeout(() => typ.focus(), 50);
+}
+
+// On submit, for the same reason as rename: this dialog opens on top of the Profiles one, and a
+// stacked dialog doesn't reliably get a close event.
+$("profDeleteDialog").querySelector("form").addEventListener("submit", async e => {
+  const dlg = $("profDeleteDialog");
+  const name = dlg.dataset.profile || "";
+  if (!e.submitter || e.submitter.value !== "ok" || !name || $("profDelType").value.trim() !== name) return;
+  let data;
+  try { data = await (await post("/api/profile/delete", { name, confirm: name })).json(); }
+  catch (err) { toast("Could not delete the profile: " + err); return; }
+  if (!data.ok) { toast(data.error || "Could not delete the profile.", { ms: 8000 }); return; }
+  toast(`${name} deleted - moved to ${data.moved_to}.`
+    + (data.tracker_kept_for.length ? ` Its Applied log was kept for ${data.tracker_kept_for.join(", ")}.` : ""), { ms: 8000 });
+  openProfiles();  // refresh the list and the sidebar link
+});
+function addProfile() {
+  const name = $("profNewName").value.trim().replace(/\s+/g, "-");
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,40}$/.test(name)) {
+    toast("Use letters, digits, - _ or . for the name (up to 41 characters)."); $("profNewName").focus(); return;
+  }
+  const copy = document.querySelector('input[name="profStart"]:checked').value === "copy";
+  switchProfile(name, { create: true, copy });
+}
+$("profCreate").onclick = addProfile;
+$("profNewName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addProfile(); } });
+
+/* ---------------- block dialog ---------------- */
+function askBlock(company) {
+  closeMenu();
+  const n = queue.filter(j => j.status === "pending" && j.company === company).length;
+  $("blockTitle").textContent = `Block ${company}?`;
+  $("blockText").textContent = `${company} is added to your blacklist so it is never pulled again${n ? `, and its ${n} pending job(s) move to Rejected` : ""}. You can edit blacklist.json to undo this.`;
+  const dlg = $("blockDialog");
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "ok") return;
+    const res = await post("/api/blacklist/add", { company });
+    const data = await res.json();
+    if (!data.ok) { toast("Could not block: " + (data.error || "unknown error")); return; }
+    selectedId = nextAfter(selectedId);
+    await loadAll();
+    toast(`${company} blocked. ${data.rejected} job(s) moved to Rejected.`);
+  };
+  dlg.showModal();
+}
+
+/* ---------------- clear section / everything ---------------- */
+function askClear(status) {
+  closeMenu();
+  const isAll = status === "all";
+  const n = isAll ? queue.length : queue.filter(j => j.status === status).length;
+  if (!n) { toast("Nothing to clear."); return; }
+  const label = isAll ? "everything" : TITLES[status];
+  $("clearTitle").textContent = isAll ? `Clear everything?` : `Clear ${label}?`;
+  $("clearText").textContent = isAll
+    ? `All ${n} jobs in Review, Approved and Rejected are deleted. Your Applied log (the Excel tracker), profile and resume are not touched.`
+    : `All ${n} job(s) in ${label} are deleted. Other sections are not touched.`;
+  const ack = $("clearAck"), typ = $("clearType"), ok = $("clearOk");
+  ack.checked = false; typ.value = ""; $("clearSkip").checked = true;
+  $("clearAckWrap").hidden = isAll;
+  $("clearTypeWrap").hidden = !isAll;
+  ok.textContent = isAll ? `Delete all ${n} jobs` : `Delete ${n} job(s)`;
+  const check = () => { ok.disabled = isAll ? typ.value.trim().toUpperCase() !== "CLEAR" : !ack.checked; };
+  ack.onchange = check; typ.oninput = check; check();
+  const dlg = $("clearDialog");
+  dlg.onclose = async () => {
+    if (dlg.returnValue !== "ok") return;
+    const res = await post("/api/queue/clear", { status, skip: $("clearSkip").checked });
+    const data = await res.json();
+    if (!data.ok) { toast("Could not clear: " + (data.error || "unknown error")); return; }
+    selectedId = null; closeDetail();
+    await loadAll(false);
+    toast(`Deleted ${data.removed} job(s).`);
+  };
+  dlg.showModal();
+  if (isAll) setTimeout(() => typ.focus(), 50);
+}
+
+/* ---------------- prompts & discovery ---------------- */
+// The pull dialogs' "Remote only" checkbox starts from the saved work_mode (setup page), so an
+// untouched dialog always does what the saved preference says.
+async function showSavedPrefs(checkboxId, lineId) {
+  try {
+    const s = await (await fetch("/api/search-summary")).json();
+    $(checkboxId).checked = s.work_mode === "remote";
+    $(lineId).textContent = s.summary;
+  } catch (e) {
+    $(lineId).textContent = "couldn't load";
+  }
+}
+
+/* ---------- which sources a pull reads ---------- */
+// Everything ticked = the whole pull (no "sources" sent, same as before). A narrower choice is
+// remembered for next time; sources that can't run (off in settings, missing key) are disabled.
+let sourceGroups = null;
+
+function usableSources() {
+  return (sourceGroups || []).flatMap(g => g.sources.filter(s => !s.unavailable));
+}
+
+function pickedSourceKeys() {
+  return [...$("srcGroups").querySelectorAll("[data-src]:checked")].map(cb => cb.dataset.src);
+}
+
+function syncSources() {
+  const box = $("srcGroups");
+  box.querySelectorAll(".src-group").forEach(g => {
+    const items = [...g.querySelectorAll("[data-src]:not(:disabled)")];
+    const on = items.filter(i => i.checked).length;
+    const head = g.querySelector("[data-group]");
+    head.checked = on > 0 && on === items.length;
+    head.indeterminate = on > 0 && on < items.length;
+  });
+  const picked = pickedSourceKeys();
+  const all = usableSources();
+  const boards = all.filter(s => picked.includes(s.key)).reduce((n, s) => n + (s.boards || 0), 0);
+  const boardNote = boards ? `, ${boards.toLocaleString()} company boards` : "";
+  $("srcSummary").textContent = !picked.length ? "Nothing picked - choose at least one source."
+    : picked.length === all.length ? `Everything: ${all.length} sources${boardNote}.`
+    : `${picked.length} of ${all.length} sources${boardNote}.`;
+  $("pullDialog").querySelectorAll(".opt-card").forEach(b => { b.disabled = !picked.length; });
+  try {
+    if (picked.length === all.length) localStorage.removeItem("pullSources");
+    else localStorage.setItem("pullSources", JSON.stringify(picked));
+  } catch (e) { /* private window */ }
+  return picked;
+}
+
+function renderSources() {
+  const box = $("srcGroups");
+  if (!sourceGroups || !sourceGroups.length) { box.textContent = "Couldn't load the source list - the pull will read everything."; return; }
+  let remembered = null;
+  try { const raw = localStorage.getItem("pullSources"); if (raw) remembered = new Set(JSON.parse(raw)); } catch (e) { /* ignore */ }
+  box.innerHTML = sourceGroups.map(g => `
+    <div class="src-group">
+      <label class="g-head"><input type="checkbox" data-group="${esc(g.key)}">${esc(g.label)}</label>
+      <div class="src-list">
+        ${g.sources.map(s => `<label class="src-item${s.unavailable ? " off" : ""}"${s.unavailable ? ` title="${esc(s.unavailable)}"` : ""}>
+          <input type="checkbox" data-src="${esc(s.key)}"${s.unavailable ? " disabled" : ""}>
+          <span>${esc(s.label)}${s.boards ? ` <span class="n">${s.boards.toLocaleString()}</span>` : ""}${s.unavailable ? ` <span class="n">· ${esc(s.unavailable)}</span>` : ""}</span>
+        </label>`).join("")}
+      </div>
+    </div>`).join("");
+  box.querySelectorAll("[data-src]").forEach(cb => { cb.checked = !cb.disabled && (!remembered || remembered.has(cb.dataset.src)); });
+  syncSources();
+}
+
+$("srcGroups").addEventListener("change", e => {
+  const group = e.target.closest("[data-group]");
+  if (group) {
+    const on = group.checked;
+    group.closest(".src-group").querySelectorAll("[data-src]:not(:disabled)").forEach(cb => { cb.checked = on; });
+  }
+  syncSources();
+});
+$("srcAll").addEventListener("click", () => {
+  $("srcGroups").querySelectorAll("[data-src]:not(:disabled)").forEach(cb => { cb.checked = true; });
+  syncSources();
+});
+$("srcNone").addEventListener("click", () => {
+  $("srcGroups").querySelectorAll("[data-src]").forEach(cb => { cb.checked = false; });
+  syncSources();
+});
+
+async function askPull() {
+  await showSavedPrefs("pullRemoteOnly", "pullPrefs");
+  if (!sourceGroups) {
+    try { sourceGroups = (await (await fetch("/api/sources", { cache: "no-store" })).json()).groups; }
+    catch (e) { sourceGroups = []; }
+  }
+  renderSources();
+  const dlg = $("pullDialog");
+  const n = queue.filter(j => j.status === "rejected").length;
+  $("pullFreshHint").textContent = n
+    ? `Also brings back postings you cleared or rejected (${n} rejected now) if they are still open. Applied jobs never come back.`
+    : "Also brings back postings you cleared earlier if they are still open. Applied jobs never come back.";
+  dlg.onclose = () => {
+    const remoteOnly = $("pullRemoteOnly").checked;
+    const picked = pickedSourceKeys();
+    const sources = picked.length && picked.length < usableSources().length ? picked : null;  // null = everything
+    if (dlg.returnValue === "normal") runDiscover(false, sources, remoteOnly);
+    else if (dlg.returnValue === "fresh") runDiscover(true, sources, remoteOnly);
+  };
+  dlg.showModal();
+}
+
+async function askApplePull() {
+  await showSavedPrefs("appleRemoteOnly", "applePrefs");
+  $("appleDialog").showModal();
+}
+$("appleDialog").querySelector("form").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "ok") runDiscover(false, ["apple"], $("appleRemoteOnly").checked);
+});
+
+async function askLinkedInPull() {
+  await showSavedPrefs("liRemoteOnly", "liPrefs");
+  const dlg = $("linkedinDialog");
+  dlg.onclose = () => {
+    if (dlg.returnValue === "ok") runDiscover(false, ["linkedin"], $("liRemoteOnly").checked);
+  };
+  dlg.showModal();
+}
+
+let discoverLabel = "postings";
+let discoverProgress = null;
+async function runDiscover(fresh, sources, remoteOnly) {
+  discovering = true; discoverLabel = sources && sources.length === 1 ? sources[0] : "postings";
+  discoverStartedAt = Date.now();
+  discoverProgress = null; renderActions();
+  const body = { limit: 400, fresh: !!fresh };
+  if (remoteOnly !== undefined) body.remote_only = !!remoteOnly;
+  if (sources && sources.length) body.sources = sources;
+  try {
+    const res = await post("/api/discover", body);
+    const data = await res.json();
+    if (!data.ok) { discovering = false; renderActions(); toast(data.error || "Could not start the pull.", { ms: 6000 }); return; }
+  } catch (err) { discovering = false; renderActions(); toast("Pull failed: " + err, { ms: 7000 }); return; }
+  const what = sources && sources.length === 1
+    ? ({ linkedin: "LinkedIn pull", apple: "Apple pull" }[sources[0]] || `${sources[0]} pull`)
+    : (fresh ? "Fresh pull" : "Pull");
+  const remoteNote = remoteOnly === false ? " Including hybrid/on-site postings near you." : "";
+  toast(`${what} started. This takes 1 to 3 minutes.${remoteNote}`, { ms: 5000 });
+  pollDiscover();
+}
+
+/* ---------------- last pull summary ---------------- */
+const DROP_LABELS = {
+  "title-no-include-match": "Title has none of your target words", "title-exclude": "Title has an excluded word",
+  "not-an-internship": "Not an internship", "not-remote": "Not remote",
+  "remote-not-wanted": "Remote, but you chose local only", "other-country": "Outside your countries",
+  "too-far": "Beyond your commute distance", "distance-unknown": "Office location unclear",
+  "low-score": "Too few of your skills", "blacklisted": "Blocked or staffing company",
+  "duplicate": "Already seen (queue, cleared, or applied)", "missing-fields": "Incomplete posting",
+};
+function dropLabel(key) {
+  if (key.startsWith("wants-")) return "Asks for far more experience";
+  if (key.startsWith("written-in-")) return "Not in a language you read";
+  return DROP_LABELS[key] || key;
+}
+// [{label, count}] with wants-N-years / written-in-* keys grouped, biggest first.
+function dropReasons(dropped) {
+  const m = {};
+  for (const [k, n] of Object.entries(dropped || {})) { const l = dropLabel(k); m[l] = (m[l] || 0) + n; }
+  return Object.entries(m).map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count);
+}
+function pullDuration(sec) {
+  if (sec == null) return "";
+  return sec < 60 ? "under a minute" : `${Math.round(sec / 60)} min`;
+}
+let lastPull = null;
+async function loadLastPull() {
+  try { lastPull = await api("/api/discover/last"); } catch (e) { return; }
+  const b = $("lastPull");
+  if (!lastPull || lastPull.fetched === undefined || lastPull.dry_run) { b.hidden = true; return; }
+  b.hidden = false;
+  b.textContent = `Last pull: ${lastPull.added || 0} added · details`;
+}
+function openPullSummary(failure) {
+  const body = $("pullSummaryBody");
+  if (failure) {
+    $("pullSummaryTitle").textContent = "The pull stopped with an error";
+    body.innerHTML = `<p class="ps-head">${esc(failure.error || "Unknown error")}</p>` +
+      (failure.detail ? `<details><summary>Technical details</summary><pre>${esc(failure.detail)}</pre></details>` : "");
+  } else if (lastPull && lastPull.fetched !== undefined) {
+    const lp = lastPull;
+    $("pullSummaryTitle").textContent = "Last pull";
+    const nSrc = Object.keys(lp.sources || {}).length;
+    const dur = pullDuration(lp.duration_seconds);
+    const reasons = dropReasons(lp.dropped);
+    let html = `<p class="ps-head">Read ${(lp.fetched || 0).toLocaleString()} postings` +
+      `${nSrc ? ` from ${nSrc} source${nSrc === 1 ? "" : "s"}` : ""}${dur ? ` in ${dur}` : ""} · ${lp.added || 0} added to Review</p>`;
+    if (lp.finished_at) html += `<p class="ats-note" style="margin-top:-6px">Finished ${esc(lp.finished_at)}${lp.pull_kind ? " · " + esc(lp.pull_kind) : ""}</p>`;
+    if (lp.warning === "no-target-titles") html += `<p>Nothing to search for - add target title words on the <a href="/setup#s-search">Profile &amp; resume</a> page.</p>`;
+    if (reasons.length) html += `<div class="ats-h">Why the rest were left out</div><ul class="ps-list">` +
+      reasons.map(r => `<li><span>${esc(r.label)}</span><span class="num">${r.count.toLocaleString()}</span></li>`).join("") + `</ul>`;
+    if (lp.source_errors) html += `<div class="ats-h">Sources that failed</div><p>${lp.source_errors.toLocaleString()} could not be read this time (a board that moved or was briefly down).</p>` +
+      ((lp.error_samples || []).length ? `<details><summary>Show examples</summary><pre>${esc(lp.error_samples.join("\n"))}</pre></details>` : "");
+    if (lp.timed_out > 0) html += `<p>${lp.timed_out.toLocaleString()} boards skipped - time ran out.</p>`;
+    body.innerHTML = html;
+  } else return;
+  $("pullSummaryDialog").showModal();
+}
+
+async function pollDiscover() {
+  let st;
+  try { st = await (await fetch("/api/discover/status")).json(); } catch (e) { st = null; }
+  if (!st) { setTimeout(pollDiscover, 4000); return; }
+  if (st.running) { discoverProgress = st.progress || null; renderActions(); setTimeout(pollDiscover, 1500); return; }
+  discovering = false; discoverProgress = null;
+  await loadAll();
+  const s = st.stats || {};
+  const label = discoverLabel === "linkedin" ? "LinkedIn " : "";
+  loadLastPull();
+  if (st.ok === false) {
+    toast("Pull failed: " + (st.error || "unknown error"), { ms: 9000 });
+    openPullSummary({ error: st.error, detail: st.error_detail });
+  } else if (s.warning === "no-target-titles") {
+    toast("Nothing to search for - add target title words on the Profile & resume page.", { ms: 9000 });
+  } else {
+    let why = "";
+    if (!(s.added || 0)) {
+      const top = dropReasons(s.dropped).slice(0, 2);
+      if (top.length) why = " Mostly: " + top.map(r => `${r.label.charAt(0).toLowerCase()}${r.label.slice(1)} (${r.count.toLocaleString()})`).join(", ") + ".";
+    }
+    toast(`Read ${(s.fetched || 0).toLocaleString()} ${label}postings. ${s.added || 0} new added to Review` +
+          (s.reopened_from_rejected ? `, ${s.reopened_from_rejected} of them re-opened from Rejected` : "") + "." + why, { ms: why ? 12000 : 8000 });
+  }
+}
+
+// If a pull was already running when the page loaded (e.g. after a refresh), keep tracking it.
+fetch("/api/discover/status").then(r => r.json()).then(st => { if (st.running) { discovering = true; discoverStartedAt = parseServerTime(st.started_at); renderActions(); pollDiscover(); } }).catch(() => {});
+// navigator.clipboard only exists on https or localhost (not on a phone opening http://<ip>).
+const canCopy = () => !!(navigator.clipboard && window.isSecureContext);
+function copyText(text) {
+  if (!canCopy()) { prompt("Copy this manually:", text); return Promise.resolve(); }
+  return navigator.clipboard.writeText(text).then(() => toast("Copied. Paste it into your Claude Code chat."), () => prompt("Copy this manually:", text));
+}
+function copyPlain(text, msg) {
+  if (!canCopy()) { prompt("Copy this manually:", text); return Promise.resolve(); }
+  return navigator.clipboard.writeText(text).then(() => toast(msg || "Copied."), () => prompt("Copy this manually:", text));
+}
+function openExtensionGuide() {
+  const dlg = $("extensionGuideDialog");
+  dlg.showModal();
+  fetch("/api/extension-info").then(r => r.json()).then(info => {
+    $("extPathCode").textContent = info.exists ? info.path : `${info.path} (not found - reinstall ShortList to restore it)`;
+  }).catch(() => { $("extPathCode").textContent = "Could not load - check the extension/ folder inside ShortList."; });
+}
+function copyReviewPrompt() {
+  const n = queue.filter(j => j.status === "pending" && j.needs_review).length;
+  copyText(`Gap-review the ${n} auto-discovered pending job(s) in ShortList's queue.json that have needs_review=true. For each: open the posting, check it fits my saved location preferences in search_config.json (work type, countries, commute radius), is not a staffing intermediary, and not a level/stack mismatch; fill in matched_skills and gap_skills honestly against resume_content.json; set needs_review=false. Reject (status=rejected, with a note) anything that doesn't hold up. Do not apply to anything.`);
+}
+function copyApplyPrompt(jobId) {
+  const jobs = jobId ? [jobById(jobId)] : queue.filter(j => j.status === "approved");
+  const lines = jobs.map(j => `- ${j.company} - ${j.title} (id: ${j.id})`);
+  copyText(`Apply to the following approved job(s) from ShortList:\n${lines.join("\n")}\n\nFill out the application form and generated materials for each, then stop and show me before submitting anything - do not click Submit without me explicitly saying so for each job.`);
+}
+
+/* ---------- which kinds of roles a Claude search should look for ---------- */
+// The saved work_mode is only a default here: a one-off search for hybrid or on-site roles
+// shouldn't mean editing search_config.json first, so the prompt says what was picked.
+let workPrefs = null;
+
+// A Germany profile (scripts/geo.py market "DE") measures in km; distances are stored in miles.
+function distText(miles) {
+  return workPrefs && workPrefs.distance_unit === "km" ? `${Math.round(miles * 1.609344)} km` : `${miles} mi`;
+}
+
+function workScopeLine(choice) {
+  const miles = (workPrefs && workPrefs.max_distance_miles) || 25;
+  const h = workPrefs && workPrefs.home_location;
+  const home = h ? (h.label || h.name || [h.city, h.state].filter(Boolean).join(", ") || h.zip) : "";
+  const radius = workPrefs && workPrefs.distance_unit === "km" ? `${Math.round(miles * 1.609344)} km` : `${miles} miles`;
+  const near = home ? `${radius} of ${home}` : `${radius} of my home location in search_config.json`;
+  return {
+    remote: "Work type for this search: fully remote roles only, open to the countries in search_config.json. Skip hybrid and on-site postings, and skip anything that calls itself remote but expects regular office days.",
+    hybrid: `Work type for this search: hybrid roles only, within ${near}. Skip fully remote and fully on-site postings.`,
+    onsite: `Work type for this search: on-site roles only, within ${near}. Skip remote and hybrid postings.`,
+    all: `Work type for this search: remote, hybrid and on-site all count. Keep remote roles open to the countries in search_config.json, and keep hybrid or on-site ones only within ${near}.`,
+  }[choice] || "";
+}
+
+// Ticks the radio matching the saved work_mode and fills the "Saved preference" line.
+async function presetWorkType(radioName, lineId) {
+  let prefs = workPrefs;
+  try {
+    if (!prefs) prefs = workPrefs = await (await fetch("/api/search-summary", { cache: "no-store" })).json();
+    $(lineId).textContent = prefs.summary || "not set";
+  } catch (e) { $(lineId).textContent = "couldn't load"; }
+  const mode = (prefs && prefs.work_mode) || "remote";
+  const pick = mode === "local" ? "onsite" : mode === "remote_and_local" ? "all" : "remote";
+  const el = document.querySelector(`input[name="${radioName}"][value="${pick}"]`);
+  if (el) el.checked = true;
+}
+
+function pickedWorkType(radioName) {
+  const el = document.querySelector(`input[name="${radioName}"]:checked`);
+  return el ? el.value : "remote";
+}
+
+async function askCareerSites() {
+  await presetWorkType("csWork", "csPrefs");
+  $("careerSitesDialog").showModal();
+}
+$("careerSitesDialog").querySelector("form").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "ok") copyCareerSitesPrompt(pickedWorkType("csWork"));
+});
+
+function copyCareerSitesPrompt(workType = "remote") {
+  copyText(`Search for more matching jobs on individual company careers pages by browsing in Chrome (claude-in-chrome), read-only - do not log in anywhere, do not click Easy Apply / Apply, do not submit anything.
+
+Cover big employers scripts/discover.py can't reach because they have no public jobs API: Microsoft (jobs.careers.microsoft.com), Google (careers.google.com/jobs), Meta (metacareers.com), and any other specific company whose careers page I name. (Apple is pulled directly by the dashboard's "Pull Apple jobs" button - no need to browse it.) Use my saved scope in search_config.json for titles (title_include / title_exclude) and countries.
+
+${workScopeLine(workType)}
+
+For each posting that looks like a real match: open it, read the actual requirements, and do the gap analysis yourself against resume_content.json - matched_skills (what's genuinely covered) and gap_skills (what's required but not on the resume). Skip it if it doesn't fit those location preferences, is a level or stack mismatch, or is already in queue.json / skipped.json / the tracker.
+
+Add every real match with scripts/add_manual_job.py (pass it a JSON file of job objects: company, title, url, location, salary if shown, source like "apple-careers"/"microsoft-careers"/"google-careers"/"meta-careers", description, matched_skills, gap_skills, notes) - it dedupes against everything discover.py already found. Tell me how many you found and added when you're done. Do not apply to anything.`);
+}
+
+// The warned job-site search follows the profile's market: StepStone, XING and Indeed Germany for
+// a Germany profile, Indeed and Glassdoor for everyone else.
+function jobBoardSites() {
+  if (workPrefs && workPrefs.market === "DE") {
+    return { label: "Search StepStone / XING / Indeed", title: "Search StepStone, XING & Indeed?",
+             sites: "StepStone (stepstone.de), XING (xing.com/jobs) and Indeed Germany (de.indeed.com)",
+             sources: '"stepstone"/"xing"/"indeed"',
+             tip: "StepStone, XING and Indeed block plain automated requests, so this needs Claude driving your real, logged-in Chrome. Warns you every time first - a small account-flagging risk, meant for an occasional search, never a routine." };
+  }
+  return { label: "Search Indeed / Glassdoor", title: "Search Indeed & Glassdoor?", sites: "Indeed and Glassdoor",
+           sources: '"indeed"/"glassdoor"', tip: null };
+}
+
+async function applyMarket() {
+  try {
+    if (!workPrefs) workPrefs = await (await fetch("/api/search-summary", { cache: "no-store" })).json();
+  } catch (e) { return; }
+  const sites = jobBoardSites();
+  if (!sites.tip) return;  // not a Germany profile: the page already says Indeed / Glassdoor
+  $("jbLabel").textContent = sites.label;
+  $("jbTitle").textContent = sites.title;
+  $("jbBtn").dataset.tip = sites.tip;
+}
+
+async function askJobBoardsWarning() {
+  await presetWorkType("jbWork", "jbPrefs");
+  $("jobBoardsDialog").showModal();
+}
+$("jobBoardsDialog").querySelector("form").addEventListener("submit", e => {
+  if (e.submitter && e.submitter.value === "ok") copyJobBoardsPrompt(pickedWorkType("jbWork"));
+});
+
+function copyJobBoardsPrompt(workType = "remote") {
+  const sites = jobBoardSites();
+  copyText(`Search ${sites.sites} for more matching jobs by browsing in Chrome (claude-in-chrome) using my real logged-in session, read-only - do not log in anywhere new, do not click Easy Apply, do not submit any application. Treat this as a one-off search I'm asking for right now, not something to repeat on a schedule. (LinkedIn is covered separately by the dashboard's own automatic LinkedIn pull - no need to check it here.)
+
+Use my saved scope in search_config.json for titles (title_include / title_exclude) and countries.
+
+${workScopeLine(workType)}
+
+For each posting that looks like a real match: open it, read the actual requirements, and do the gap analysis yourself against resume_content.json - matched_skills (what's genuinely covered) and gap_skills (what's required but not on the resume). Skip it if it doesn't fit those location preferences, is a staffing/consultancy intermediary (see blacklist.json), is a level or stack mismatch, or is already in queue.json / skipped.json / the tracker.
+
+Add every real match with scripts/add_manual_job.py (pass it a JSON file of job objects: company, title, url, location, salary if shown, source like ${sites.sources}, description, matched_skills, gap_skills, notes) - it dedupes against everything discover.py already found and checks the blacklist for you. Tell me how many you found and added when you're done. Do not apply to anything.`);
+}
+
+/* ---------------- shared hover tooltip (event-delegated so it works on re-rendered buttons) ---------------- */
+(function initTooltips() {
+  const tip = $("tooltip");
+  let showTimer = null, current = null;
+
+  function place(el) {
+    const r = el.getBoundingClientRect();
+    tip.style.left = "0px"; tip.style.top = "0px"; // reset before measuring
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = r.right + 10, top = r.top + r.height / 2 - th / 2;
+    if (left + tw > window.innerWidth - 8) left = Math.max(8, r.left - tw - 10);
+    top = Math.min(Math.max(8, top), window.innerHeight - th - 8);
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  }
+
+  function show(el) {
+    const text = el.getAttribute("data-tip");
+    if (!text) return;
+    tip.textContent = text;
+    tip.classList.add("show");
+    place(el);
+    current = el;
+  }
+  function hide() {
+    tip.classList.remove("show");
+    current = null;
+    clearTimeout(showTimer);
+  }
+
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (!el || el === current) return;
+    clearTimeout(showTimer);
+    showTimer = setTimeout(() => show(el), 220);
+  });
+  document.addEventListener("mouseout", (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (el && !el.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener("focusin", (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (el) show(el);
+  });
+  document.addEventListener("focusout", (e) => {
+    const el = e.target.closest("[data-tip]");
+    if (el) hide();
+  });
+  // A disabled button's own hover events don't fire in some browsers - catch it via the group.
+  document.addEventListener("mousemove", (e) => {
+    if (!current) return;
+    const stillOver = current.contains(document.elementFromPoint(e.clientX, e.clientY));
+    if (!stillOver) hide();
+  }, { passive: true });
+  window.addEventListener("scroll", hide, true);
+})();
+
+loadAll(false);
+loadLastPull();
+applyMarket();
+</script>
+</body>
+</html>
+
+{% endraw %}

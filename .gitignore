@@ -1,0 +1,40 @@
+# --- personal data: never share these ---
+# Everything about each person lives here (scripts/paths.py):
+profiles/
+# ...including renamed copies ("profiles--1", "profiles old")
+profiles*/
+# Older versions kept these loose in the project folder:
+resume_content.json
+profile.json
+settings.json
+queue.json
+skipped.json
+requests.json
+discover_log.json
+master_resume.docx
+master_resume.pdf
+master_cover_letter.docx
+Job_Applications_Tracker.xlsx
+applied/
+descriptions/
+discover_progress.json
+# backups and leftovers can hold any of the above
+*.bak
+*.bak-*
+*.orig
+*~
+# share outputs (scripts/package_for_sharing.py)
+ShortList-share/
+
+# --- environment ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.zip
+.pytest_cache/
+
+# fictional sample profile is meant to be shared
+!examples/profile-example/*.json

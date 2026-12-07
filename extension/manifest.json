@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "ShortList Autofill",
+  "version": "0.1.0",
+  "description": "Fills your name/email/phone/resume into job application forms on Greenhouse, Lever, Ashby, Rippling, Workable, SmartRecruiters and Workday for jobs you've already approved in ShortList. Never clicks Submit - you always do that yourself.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.greenhouse.io/*",
+    "https://*.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://ats.rippling.com/*",
+    "https://apply.workable.com/*",
+    "https://jobs.smartrecruiters.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "http://127.0.0.1:5051/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ShortList Autofill"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.greenhouse.io/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/greenhouse.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.lever.co/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/lever.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://jobs.ashbyhq.com/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/ashby.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://apply.workable.com/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/workable.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://jobs.smartrecruiters.com/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/smartrecruiters.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://ats.rippling.com/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/rippling.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.myworkdayjobs.com/*"],
+      "js": ["content/eeo-denylist.js", "content/review-banner.js", "content/fill-engine.js", "providers/workday.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

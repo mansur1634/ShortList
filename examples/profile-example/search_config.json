@@ -1,0 +1,21 @@
+{
+  "title_include": ["machine learning engineer", "ml engineer", "ai engineer", "applied scientist", "nlp engineer", "llm engineer"],
+  "title_exclude": ["intern", "junior", "manager", "director", "sales", "recruiter"],
+  "skill_keywords": {
+    "_note": "weight = how much each hit adds to the match score.",
+    "python": 2, "pytorch": 3, "llm": 3, "rag": 3, "embeddings": 2, "nlp": 2,
+    "transformers": 2, "langchain": 2, "vector search": 2, "fastapi": 1,
+    "aws": 1, "docker": 1, "kubernetes": 1, "airflow": 1, "mlflow": 1
+  },
+  "min_score": 4,
+  "max_years_over": 2,
+  "work_mode": "remote",
+  "countries": ["US"],
+  "home_location": null,
+  "max_distance_miles": 25,
+  "skip_languages": [],
+  "remote_keywords": ["remote", "work from home", "wfh", "distributed", "anywhere"],
+  "public_feeds": {"remoteok": true, "remotive": true, "jobicy": true, "himalayas": true, "arbeitnow": true, "themuse": true, "workingnomads": true, "weworkremotely": true, "hn": true, "jsearch": true, "adzuna": true, "amazon": true, "linkedin": true, "freehire": true},
+  "api_keys": {"jsearch_rapidapi_key": "", "adzuna_app_id": "", "adzuna_app_key": ""},
+  "aggregator_queries": ["machine learning engineer", "ai engineer", "llm engineer"]
+}
