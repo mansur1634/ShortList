@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Job Apply Review</title>
+<title>ShortList</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
@@ -534,7 +534,7 @@
   <nav class="nav">
     <div class="brand">
       <div class="logo">JA</div>
-      <div><div class="brand-name">Job Apply Review</div><div class="brand-sub">Local pipeline</div></div>
+      <div><div class="brand-name">ShortList</div><div class="brand-sub">Local pipeline</div></div>
     </div>
     <div class="nav-h">Pipeline</div>
     <div id="tabs">
@@ -1426,7 +1426,7 @@ function resumeCard(j) {
         <div class="ats-sub">ATS keyword match: ${(a.found || []).length} of ${a.total || 0} keywords${t.score_before != null && t.score_before !== a.score ? ` (${t.score_before}% before the skills you added)` : ""}</div></div>
       <div class="ats-links">${links}</div>
     </div>
-    ${t.files_dir ? `<div class="ats-note">Saved as <b>${esc(String(t.resume_pdf_path || t.resume_path).split("/").pop())}</b> in <b>${esc(t.files_dir)}</b>. The file name is just your name, the same for every job, so employers can't tell it was made for them.</div>` : ""}
+    ${t.files_dir ? `<div class="ats-note">Saved as <b>${esc(String(t.resume_pdf_path || t.resume_path).split("/").pop())}</b> in <b>${esc(t.files_dir)}</b>. The file name is just your name, the same for every job.</div>` : ""}
     ${t.pdf_error ? `<div class="ats-note" style="color:var(--amber)">PDF not made: ${esc(t.pdf_error)}. The .docx is ready.</div>` : ""}
     ${c ? `<div class="ats-h">What changed from your master resume</div>
       <ul class="ats-changes">${changed.length ? changed.map(x => `<li>${x}</li>`).join("") : "<li>Nothing to reorder - your master resume already leads with what this posting asks for.</li>"}</ul>
